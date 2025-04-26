@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .btn {
+    @apply min-h-0 flex items-center gap-1.5 h-auto py-2.5 px-3 rounded text-sm leading-normal;
+  }
+  .btn-secondary {
+    @apply bg-black-03  text-black-11 font-normal border-none outline-none border-sub_blue03 hover:bg-black-03  hover:border-sub_blue03;
+  }
+
+  .btn-primary {
+    @apply bg-main items-center font-normal rounded border-none outline-none text-white hover:bg-main disabled:text-black-07 disabled:bg-black-03;
+  }
+
+  .btn-md {
+    @apply py-[13px];
+  }
+
+  .btn-outline {
+    @apply border border-black-04 text-black-09 bg-white hover:bg-white hover:border-black-04 hover:text-black-09;
+  }
+
+  .btn-danger {
+    @apply bg-[#DC262633] rounded-md px-2 sm:px-4 py-1.5 text-sm text-red;
+  }
+
+  .btn-dark {
+    @apply bg-black font-medium rounded-[6px] px-2 sm:px-6 py-2 text-sm text-white;
+  }
+
+  .badge {
+    @apply py-1 px-2 font-semibold text-xs leading-normal h-auto text-text01 bg-[#B9B9B926] border-0;
+  }
+
+  .badge-success {
+    @apply bg-green-0 text-main;
+  }
+
+  .badge-warning {
+    @apply bg-[#FFB80026] text-text02;
+  }
+  .badge-error {
+    @apply bg-[#EB575733] text-text05;
+  }
+  .badge-primary {
+    @apply bg-[#78A3F726] text-primary;
+  }
+  .badge-info {
+    @apply bg-[#6F269F14] text-text03;
+  }
+}

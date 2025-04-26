@@ -1,0 +1,18 @@
+export const ROUTERS = {
+  HOME: '/',
+  SIGNIN: '/auth/signin',
+  SIGNUP: '/auth/signup',
+  WELCOME: '/auth/welcome',
+  FINDID: '/auth/find-id',
+  FINDPASSWORD: '/auth/find-password',
+  RESETPASSWORD: '/reset-password/:token',
+  PRIVACY: '/privacy',
+  TERMS: '/terms',
+
+  APPLY_TCI: '/apply-insurance',
+  APPLY_HISTORY: '/apply-history',
+  APPLY_DETAIL: '/apply-history/:id',
+
+  AUTH_SUCCESS: '/auth/success',
+  AUTH_FAILURE: '/auth/fail',
+}

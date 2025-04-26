@@ -1,0 +1,179 @@
+import { ROUTERS } from '@/router/paths'
+import HomeView from '@/views/Home/HomeView.vue'
+import SignInView from '@/views/SignIn/SignInView.vue'
+import SignUpView from '@/views/SignUp/SignUpView.vue'
+import ApplyHistoryView from '@/views/ApplyHistory/ApplyHistoryView.vue'
+import ApplyHistoryDetailView from '@/views/ApplyHistory/ApplyHistoryDetailView.vue'
+import ApplyInsuranceView from '@/views/ApplyInsurance/ApplyInsuranceView.vue'
+import PrivacyView from '@/views/Privacy/PrivacyView.vue'
+import TermsView from '@/views/Terms/TermsView.vue'
+import { AuthState, useAuth } from '@/stores/Auth'
+// const { fetchUser } = useAuth()
+
+import { createRouter, createWebHistory } from 'vue-router'
+import FindIdView from '@/views/FindId/FindIdView.vue'
+import FindPasswordView from '@/views/FindPassword/FindPasswordView.vue'
+import ResetPasswordView from '@/views/ResetPassword/ResetPasswordView.vue'
+import WelcomeView from '@/views/Welcome/WelcomeView.vue'
+import CloseView from '@/views/Close/CloseView.vue'
+import CompleteView from '@/views/Complete/CompleteView.vue'
+import MobileCompleteView from '@/views/Complete/MobileCompleteView.vue'
+import AuthSuccessView from '@/views/Auth/SuccessView.vue'
+import AuthFailView from '@/views/Auth/FailView.vue'
+
+const routes = [
+  {
+    path: ROUTERS.SIGNIN,
+    name: 'signin',
+    component: SignInView,
+    meta: {
+      title: 'Clinic Signin'
+    }
+  },
+  {
+    path: ROUTERS.FINDID,
+    name: 'findid',
+    component: FindIdView,
+    meta: {
+      title: 'FindId'
+    }
+  },
+  {
+    path: ROUTERS.RESETPASSWORD,
+    name: 'resetPassword',
+    component: ResetPasswordView,
+    meta: {
+      title: 'Reset Password'
+    }
+  },
+  {
+    path: ROUTERS.FINDPASSWORD,
+    name: 'findPassword',
+    component: FindPasswordView,
+    meta: {
+      title: 'FindPassword'
+    }
+  },
+  {
+    path: ROUTERS.SIGNUP,
+    name: 'signup',
+    component: SignUpView,
+    meta: {
+      title: 'Clinic Signup'
+    }
+  },
+  {
+    path: ROUTERS.TERMS,
+    name: 'terms',
+    component: TermsView,
+    meta: {
+      title: '이용약관'
+    }
+  },
+  {
+    path: ROUTERS.PRIVACY,
+    name: 'privacy',
+    component: PrivacyView,
+    meta: {
+      title: '개인정보 처리 방침'
+    }
+  },
+  {
+    path: ROUTERS.WELCOME,
+    name: 'welcome',
+    component: WelcomeView,
+    meta: {
+      title: '치아CheA'
+    }
+  },
+  {
+    path: '/payment/close',
+    name: 'close',
+    component: CloseView,
+  },
+  {
+    path: '/payment/complete',
+    name: 'complete',
+    component: CompleteView,
+  },
+  {
+    path: '/payment/mcomplete',
+    name: 'mcomplete',
+    component: MobileCompleteView,
+  },
+  {
+    path: ROUTERS.AUTH_SUCCESS,
+    name: 'auth-success',
+    component: AuthSuccessView,
+    meta: {
+      title: 'Che-A'
+    }
+  },
+  {
+    path: ROUTERS.AUTH_FAILURE,
+    name: 'auth-fail',
+    component: AuthFailView,
+    meta: {
+      title: 'Che-A'
+    }
+  },
+
+  {
+    path: ROUTERS.HOME,
+    beforeEnter: () => {
+      // const authStore = useAuth()
+      // if (authStore.authState !== AuthState.AUTHENTICATED) {
+      //   return { path: ROUTERS.SIGNIN }
+      // }
+    },
+    children: [
+      {
+        path: ROUTERS.HOME,
+        name: 'home',
+        component: HomeView,
+        meta: {
+          title: 'A-Protocol Clinic'
+        }
+      },
+      {
+        path: ROUTERS.APPLY_TCI,
+        name: 'apply-insurance',
+        component: ApplyInsuranceView,
+        meta: {
+          title: 'Apply Insurance'
+        }
+      },
+      {
+        path: ROUTERS.APPLY_HISTORY,
+        name: 'apply-history',
+        component: ApplyHistoryView,
+        meta: {
+          title: 'History'
+        }
+      },
+      {
+        path: ROUTERS.APPLY_DETAIL,
+        name: 'apply-detail',
+        component: ApplyHistoryDetailView,
+        meta: {
+          title: 'Detail'
+        }
+      },
+    ]
+  }
+]
+
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
+  routes,
+  scrollBehavior(to, from, savedPosition) {
+    return savedPosition || { left: 0, top: 0 }
+  }
+})
+
+router.beforeEach((to, from, next) => {
+  document.title = `${to.meta.title}`
+  next()
+})
+
+export default router

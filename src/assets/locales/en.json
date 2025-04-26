@@ -1,0 +1,388 @@
+{
+  "sign_in": {
+    "login": "Login",
+    "id": "ID",
+    "password": "Password",
+    "id_placeholder": "Enter your ID",
+    "password_placeholder": "Enter your password",
+    "greeting": "With Osuller 1°C’s integrated amenity management system, \nyou can achieve not only efficient management \nbut also contribute to sustainable environmental protection.",
+    "carbon_reduction": "Total Carbon Reduction Achieved by Osuller 1°C",
+    "bussiness_license": "BUSINESS LICENSE",
+    "address": "ADDRESS",
+    "contact": "CONTACT",
+    "current_password": "Current Password",
+    "current_password_placeholder": "Enter your current password",
+    "new_password": "New Password",
+    "new_password_placeholder": "Enter your new password",
+    "confirm_password": "Confirm New Password",
+    "confirm_password_placeholder": "Re-enter your new password"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "cumulative_environmental_performance": "Cumulative Environmental Performance",
+    "co2_reduction": "CO2 Reduction (kg)",
+    "company_performance": "Company Performance",
+    "require_for_room": "Rooms Needing Setup per Floor",
+    "product_require_order": "Products Needing Orders",
+
+    "monthly_order_and_status": "Total Orders and Status for the Month",
+    "status_customer_consumption": "Customer Accumulated Consumption",
+    "sensor_status_and_condition": "Sensor Stock and Status",
+    "stock_status": "Stock Status",
+
+    "order_status": "Order Status",
+    "total_consumption": "Total Accumulated Consumption",
+    "compare_to_previous_month": "Compared to Last Month",
+
+    "sensor_status": "Sensor Status"
+  },
+  "auth": {
+    "password_change_guide": "Password Change Notice",
+    "password_change_description": "It is necessary to change the temporary password to a new one upon initial login. \nFor security, please update your password after first login.",
+    "change_now": "Change Now",
+    "change_later": "Change Later"
+  },
+  "common": {
+    "carbon_reduction_unit": "kgCO2",
+    "tel": "Tel : {tel}",
+    "email": "Email : {email}",
+    "search_period": "Search Period",
+    "keyword_search": "Keyword Search",
+    "search_order_number": "Search by Order Number",
+    "search": "Search",
+    "download": "Download",
+    "day": "{number} Day",
+    "week": "{number} Week",
+    "month": "{number} Month",
+    "delete_selected": "Delete Selected",
+
+    "list": "List",
+    "graph": "Gallery",
+    "print": "Print",
+
+    "all": "All",
+    "all_2": "All",
+    "floor": "Floor {number}",
+    "room": "Room {number}",
+    "state": "State",
+
+    "save": "Save",
+    "code": "CODE",
+    "number": "No.",
+    "date": "Date",
+    "id": "ID",
+    "password": "Password",
+    "contact": "Contact",
+    "contact_placeholder": "Enter contact info",
+    "memo": "Notes",
+    "memo_placeholder": "Enter notes",
+
+    "viewAll": "View All",
+    "latest_news": "Latest News",
+    "change_password": "Change Password",
+    "logout": "Logout",
+    "check": "Confirm",
+    "cancel": "Cancel",
+    "business_registration": "Business Registration Number",
+    "business_registration_placeholder": "Enter business registration number",
+    "business_registration_placeholder2": "Enter business registration number (e.g., xxx-xx-xxxx)",
+    "address": "Address",
+    "address_placeholder": "Enter address",
+    "contactPerson": "Contact Person",
+    "contactPerson_placeholder": "Enter contact person",
+    "contactPersonNumber": "Contact Person Number",
+    "select_date_placeholder": "Select date",
+    "period": "Period",
+    "type": "Type",
+    "total": "Count",
+    "aggregate": "Total",
+    "by_customer": "By Customer",
+    "by_date": "By Date",
+    "delete_information": "Delete Information",
+    "short_code": "Code",
+    "registration": "Registration",
+    "today": "Today",
+    "kr": "KR",
+    "en": "EN",
+    "direct_input": "Direct Input"
+  },
+  "menu": {
+    "dashboard": "Dashboard",
+    "amenity_management": "Amenity Management",
+    "amenity_place_order": "Stock & Ordering",
+    "amenity_order_tracking": "Order Tracking",
+    "room_management": "Room Management",
+    "environmental_performance": "Environmental Performance",
+    "user_management": "Housekeeper Management",
+    "hotel_list_management": "Hotel List",
+    "order_management": "Order Management",
+    "sensor_management": "Sensor Management",
+    "api_management": "API Management",
+    "account_management": "Account Management",
+    "inventory_management": "Inventory Management"
+  },
+  "amenity": {
+    "title": "Stock & Ordering",
+    "description": "Check and place amenity stock orders",
+    "there_is_no_amenity": "No products. \nStart ordering.",
+    "total_product": "Total Products",
+    "place_order": "Place Order",
+    "delete_amenity_title": "Delete Product Information",
+    "delete_amenity_description": "This information will be permanently deleted and cannot be restored. \nDo you want to delete the product?",
+    "order_detail": {
+      "title": "Order Request",
+      "description": "Place an order for the desired quantity",
+      "electronic_state": "Electronic Invoice Issuer",
+      "save_information": "Save",
+      "add_product": "Add Product",
+      "delete_selected": "Delete Selected",
+
+      "number": "No.",
+      "product_code": "Product Code",
+      "product": "Product",
+      "fragrance": "Fragrance",
+      "product_unit": "Order Unit (box)",
+      "quantity": "Order Quantity",
+      "order_quantity": "Total Order Quantity (ml)",
+      "unit_price": "Order Unit Price",
+      "order_price": "Order Amount",
+
+      "product_placeholder": "Select Product",
+      "scents_placeholder": "Select Fragrance",
+      "unit_placeholder": "Select Unit",
+
+      "total_payment_amount": "Total Payment Amount",
+      "supply_price": "Supply Price",
+      "surtax": "VAT",
+
+      "capacity": "Capacity (ml)",
+      "place_order": "Order Selected Products",
+      "base_capacity": "Base Capacity (ml)",
+      "stock_capacity": "Current Stock Capacity (ml)",
+      "day_to_consume": "Estimated Consumption Days",
+      "state": "Status",
+
+      "courier_company_placeholder": "Enter courier company",
+      "tracking_number_placeholder": "Enter tracking number",
+      "change_order_status": "Change Order Status"
+    },
+    "order_tracking": {
+      "title": "Order Tracking",
+      "description": "View and track order details",
+      "super_admin_description": "Track and update order statuses",
+      "search_placeholder": "Search by delivery address",
+      "super_admin_search_placeholder": "Search by issuer, delivery address, or region",
+      "publisher_detail": "Issuer Details",
+      "order_list": "Order List",
+      "there_is_no_order": "No orders available",
+
+      "order_number": "Order Number",
+      "order_date": "Order Date",
+      "order_status": "Processing Status",
+      "number_items": "Ordered items",
+      "total_price": "Total Order Amount",
+      "publisher": "Issuer",
+      "delivery_address": "Delivery Address",
+      "shipping_info": "Shipping Info",
+      "courier": "Courier",
+      "invoice_number": "Invoice Number",
+      "tracking_shipment": "Track Shipment",
+      "delivery_location": "Delivery Location",
+      "delivery_contact_info": "Delivery Contact Info"
+    },
+    "order_state": {
+      "order_request": "Order Requested",
+      "product_preparation": "Preparing Product",
+      "electronic_invoice": "Invoice Completed",
+      "shipping": "Shipping",
+      "delivery_complete": "Delivery Completed"
+    },
+    "super_admin_order_state": {
+      "order_received": "Order Received",
+      "product_preparation": "Preparing Product",
+      "electronic_invoice": "Invoice Completed",
+      "shipping_completed": "Shipping Completed"
+    },
+
+    "type": {
+      "shampoo": "Shampoo",
+      "treatment": "Treatment",
+      "body_wash": "Body Wash",
+      "body_cream": "Body Cream",
+      "hand_wash": "Hand Wash",
+      "toothpaste": "Toothpaste"
+    },
+    "state": {
+      "require": "Setup",
+      "stable": "Stable"
+    },
+
+    "daily_consumption": "Average Daily Consumption",
+    "consumption_description": "Current month / compared to last month"
+  },
+  "room": {
+    "title": "Room Management",
+    "description": "Register rooms and check amenity status",
+    "number_of_rooms": "Number of Rooms",
+    "there_is_no_room": "No rooms available. \nPlease register.",
+    "room": "Room",
+
+    "manage": {
+      "description": "Enter total number of floors and rooms, then register rooms by floor.",
+      "room_registration": "Register Rooms by Floor",
+      "add_floor": "Register Room",
+      "add_room": "Add Room Number",
+      "input_floor": "Enter Floor",
+      "input_room": "Enter Room Number"
+    }
+  },
+  "environment": {
+    "title": "Environmental Performance - Ramada Suwon",
+    "super_admin_title": "Environmental Performance",
+    "description": "View this hotel's environmental performance",
+    "super_admin_description": "View the environmental performance of all clients",
+    "inquiry": "Cumulative Environmental Performance",
+    "osuller_environmental_performance": "Osuller Cumulative Environmental Performance",
+    "there_is_no_data_available": "No environmental performance data available",
+
+    "total_amenity_consumption": "Total Amenity Consumption (L)",
+    "total_plastic_reduction": "Total Plastic Reduction (T)",
+    "total_economic_value": "Total Economic Value (KRW)",
+    "total_environmental_value": "Total Environmental Value (kg)",
+
+    "amenity_consumption": "Amenity Consumption (L)",
+    "plastic_reduction": "Plastic Reduction (T)",
+    "economic_value": "Economic Value (KRW)",
+    "environmental_value": "Environmental Value (kg)"
+  },
+  "user": {
+    "title": "Housekeeper Management",
+    "description": "Menu for managing housekeepers",
+    "all_user": "All Users",
+    "input_uuid": "Enter UID or housekeeper name",
+    "add_user": "Register",
+    "there_is_no_user": "No housekeepers available.\nPlease register a housekeeper.",
+    "delete_warning": "This information will be permanently deleted and cannot be restored. \nDo you want to delete the housekeeper information?",
+
+    "detail": {
+      "house_keeper_name": "Housekeeper Name",
+      "house_keeper_name_placeholder": "Enter housekeeper name",
+      "house_keeper_id_placeholder": "Enter ID",
+      "house_keeper_password_placeholder": "Enter password",
+      "house_keeper_contact_placeholder": "Enter contact info (e.g., 010-xxxx-xxxx)",
+      "house_keeper_memo_placeholder": "Enter additional notes",
+      "classification": "Classification"
+    }
+  },
+  "hotel_list": {
+    "title": "Hotel List",
+    "description": "Menu for viewing hotel details",
+    "input_uid": "Enter UID, hotel name, or manager name",
+    "there_is_no_hotel": "No hotels available",
+
+    "detail": {
+      "title": "Hotel Details",
+      "hotel_name": "Hotel Name",
+      "manager": "Manager"
+    }
+  },
+  "sensor": {
+    "title": "Sensor Management",
+    "description": "Check the installation location and status of sensors",
+    "there_is_no_sensor": "No sensors available.\nPlease register a sensor.",
+    "add_sensor": "Register",
+    "sensor_status": "Sensor Operational Status",
+    "delete_sensor_information_title": "Delete Sensor Information",
+    "delete_sensor_information_description": "This information will be permanently deleted and cannot be restored. \nDo you want to delete the sensor information?",
+    "detail": {
+      "title": "Sensor Details",
+      "serial_number": "Serial Number",
+      "serial_number_placeholder": "Enter serial number",
+      "type": "Type",
+      "type_placeholder": "Select type",
+      "installation_location": "Installation Location",
+      "installation_location_placeholder": "Select installation location",
+      "replace_date": "Installation/Relocation Date",
+      "replace_date_placeholder": "Select installation/relocation date"
+    },
+    "state": {
+      "normal": "Normal",
+      "abnormal": "Abnormal",
+      "need_check": "In stock"
+    }
+  },
+  "partner": {
+    "title": "Partner Details",
+    "partner_name": "Partner Name",
+    "partner_name_placeholder": "Enter partner name",
+    "partner_id_placeholder": "Enter ID",
+    "partner_password_placeholder": "Enter password",
+    "partner_contact_placeholder": "Enter contact info (e.g., 010-xxxx-xxxx)",
+    "partner_memo_placeholder": "Enter additional notes",
+    "top_affiliation": "Top Affiliation"
+  },
+  "api": {
+    "title": "API Management",
+    "description": "Manage APIs provided to partners",
+    "api_status": "API Operational Status",
+    "add_api": "Register",
+    "there_is_no_api": "No APIs available.\nPlease register an API.",
+    "delete_api_key_title": "Delete API Information",
+    "delete_api_key_description": "This information will be permanently deleted and cannot be restored. \nDo you want to delete the API information?",
+    "detail": {
+      "title": "API Details",
+      "partner_name": "Partner Name",
+      "partner_name_placeholder": "Select partner",
+      "category": "Type",
+      "category_placeholder": "Select type",
+      "api_key": "API Key",
+      "api_key_placeholder": "Enter API key",
+      "period_of_use": "Usage Period"
+    },
+    "state": {
+      "used": "In Use",
+      "not_used": "Not in Use"
+    }
+  },
+  "account": {
+    "title": "Account Management",
+    "add_account": "Register",
+    "there_is_no_account": "No accounts available.\nPlease register a new account.",
+    "input_id_placeholder": "Enter ID or client name",
+    "delete_account_description": "This information will be permanently deleted and cannot be restored. \nDo you want to delete the account?",
+    "detail": {
+      "client_name": "Client Name",
+      "client_name_placeholder": "Enter client name",
+      "client_address": "Client Address",
+      "client_address_placeholder": "Search address",
+      "affiliation": "Top Affiliation Status",
+      "have_affiliation": "Affiliated",
+      "no_affiliation": "Not Affiliated",
+      "please_select_affiliation": "Select affiliation",
+      "client_type": "Client Type",
+      "type_general_hotel": "General Hotel",
+      "type_partner": "Partner",
+      "type_hotel_headquarter": "Hotel Headquarters"
+    }
+  },
+  "inventory": {
+    "title": "Inventory Management",
+    "description": "View and manage total amenity stock",
+    "add_inventory_item": "Add Inventory Item",
+    "product_code": "Product Code",
+    "product_detail": "Product Details",
+    "delete_inventory_item_title": "Delete Inventory Information",
+    "delete_inventory_item_description": "This information will be permanently deleted and cannot be restored. \nDo you want to delete the inventory information?",
+    "inventory_status_detail": {
+      "current_stock": "Current Stock",
+      "stock_holding_rate": "Stock Holding Rate (%)",
+      "total_order_for_month": "Total Orders for the Month (L)",
+      "current_production_status": "Current Production Status (Estimated Shipment Date)",
+      "stock_after_delivery": "Stock After Delivery (End of Month)"
+    },
+    "register_inventory": "Register",
+    "register_inventory_description": "Register inventory items",
+    "add_product": "Add Product",
+    "select_capacity_placeholder": "Select Capacity"
+  }
+}

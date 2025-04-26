@@ -1,0 +1,176 @@
+{
+  "common": {
+    "document": "치아보험서류",
+    "download": "다운로드",
+    "cancel": "취소",
+    "welcome": "치아CheA에 오신 걸 환영합니다",
+    "id": "아이디",
+    "id_placeholder": "아이디를 입력해주세요",
+    "idAvailable": "사용가능한 아이디입니다",
+    "duplicateID": "중복되는 아이디가 존재합니다",
+    "password": "비밀번호",
+    "password_placeholder": "비밀번호를 입력해주세요",
+    "forgotPassword": "비밀번호를 잊어버리셨나요?",
+    "login": "로그인",
+    "dontHaveAccount": "아직 계정이 없으신가요?",
+    "signUp": "회원가입하기",
+    "findId": "아이디 찾기",
+    "findPassword": "비밀번호 찾기",
+    "change": "변경하기",
+
+    "signUp2": "회원가입",
+    "name": "이름",
+    "name_placeholder": "이름을 입력해주세요",
+    "mobile": "휴대전화 번호",
+    "phone": "전화번호",
+    "mobile_placeholder": "- 없이 숫자만 입력해주세요",
+    "mobile_placeholder2": "회원가입 시 등록한 휴대전화 번호를 입력해주세요.",
+    "verify": "인증",
+    "verifyCode": "인증번호",
+    "verifyCode_placeholder": "인증 번호를 입력해주세요",
+    "authentication_code_not_match": "인증번호가 일치하지 않습니다",
+    "authentication_code_complete": "인증이 완료되었습니다",
+    "duplicateCheck": "중복 확인",
+    "verifyPassword": "비밀번호 확인",
+    "verifyPassword_placeholder": "비밀번호를 한번 더 입력해주세요",
+    "email": "이메일",
+    "email_placeholder": "이메일을 입력해주세요",
+    "email_placeholder2": "회원가입 시 등록한 이메일을 입력해주세요.",
+    "agreeTermAndCondition": "약관 동의",
+    "fullAgreement": "전체 동의",
+    "14yearsOld": "만 14세 이상입니다",
+    "serviceAgreement": "{termOfService}에 동의합니다",
+    "privacyPolicyAgreement": "{privacyPolicy}에 동의합니다",
+    "termOfService": "서비스이용약관",
+    "privacyPolicy": "개인정보처리방침",
+    "join": "회원가입",
+    "alreadyHaveAccount": "이미 계정이 있으신가요?",
+    "login2": "로그인하기",
+    "welcomeUser": "환영합니다, {username}님!",
+    "yourAccountCreated": "계정이 생성되었습니다",
+    "next2": "다음",
+    "backToHome": "홈으로 돌아가기",
+    "next": "서류 대기",
+    "won": "{amount}원",
+    "before": "이전",
+    "add": "추가",
+    "delete": "삭제",
+    "check": "확인"
+  },
+
+  "home": {
+    "mainTitle": "생애주기 맞춤\n구강건강 관리,\n{expert}와함께\n하세요.",
+    "expert": "치과 전문가",
+
+    "goToApply": "TCI 분석 요청하기",
+    "checkHistory": "TCI 결과 조회",
+    "whatNew": "새로운 소식",
+    "noNews": "아직 새로운 소식이 없어요"
+  },
+
+  "applyHistory": {
+    "issuesDocument": "보험 서류 신청 내역",
+    "checkApplicationDetails": "신청 내역 조회",
+    "inDetail": "자세히",
+    "billingDate": "청구날짜"
+  },
+
+  "step00": {
+    "title": "치과 검색하기"
+  },
+
+  "step0": {
+    "title": "치아보험 서류 신청",
+    "checkBeforeInsuranceClaim": "보험 청구 전 아래 내용을 확인해주세요",
+    "agreeProvideDocument": "[필수] 치아보험서류 제공을 위한 상세 동의서",
+    "chooseInsuranceCompany": "보험사 선택",
+    "chooseInsuranceCompanyPlaceholder": "보험사를 선택해주세요",
+    "guideForSelectedInsuranceCompany": "선택한 보험사 구비서류 안내",
+    "recentlyApplyDental": "최근 신청한 치과",
+    "searchClinicPlaceholder": "병원이름, 도로명 주소로 쉽게 검색이 가능합니다!"
+  },
+
+  "selectInsurance": {
+    "title": "보험사를 선택해 주세요",
+    "placeholder": "보험사를 선택해 주세요"
+  },
+
+  "step1": {
+    "title": "치아보험 서류 신청",
+    "guide": "보험 기본 정보 입력",
+    "reason": "보험금 청구 사유",
+    "reasonPlaceholder": "사유를 선택해주세요",
+    "accidentDate": "발병일 (사고일)",
+    "accidentDatePlaceholder": "날짜를 선택해주세요",
+    "cause": "발병 사유",
+    "causePlaceholder": "사유를 입력해주세요",
+    "contact": "연락처",
+    "contactPlaceholder": "연락처를 입력해주세요",
+    "paymentAccount": "보험금 지급 계좌",
+    "paymentAccountPlaceholder": "지급 계좌를 선택해주세요",
+    "selectBank": "은행을 선택해주세요",
+    "accountNumberPlaceholder": "계좌번호",
+    "depositorPlaceholder": "예금주",
+    "idNumber1Placeholder": "주민번호 앞자리",
+    "idNumber2Placeholder": "주민번호 뒷자리"
+  },
+
+  "step2": {
+    "title": "보험 서류 신청",
+    "guide": "요청 서류 정보 입력",
+    "requestDocument": "치과 발행 요청 서류",
+    "requestDocumentPlaceholder": "서류를 선택해주세요"
+  },
+
+  "step3": {
+    "title": "보험 서류 신청",
+    "guide": "청구 전 작성 내용을 확인해주세요",
+    "requestDocument": "요청서류",
+    "note": "요청 서류 중  유료 서류의 경우, 결제가 완료되어야 발급이 가능합니다"
+  },
+
+  "step4": {
+    "guide": "결제하기",
+    "agreeToPurchase": "상품, 가격, 할인정보, 유의사항 등을 확인하였으며 구매에 동의 합니다."
+  },
+
+  "stepComplete": {
+    "successMessage": "보험 서류 신청이 완료되었습니다",
+    "applyAgencyInfo": "신청 기관 정보"
+  },
+
+  "insuranceDocument": {
+    "goToInsuranceCompany": "보험사 바로가기↗",
+    "state": {
+      "canceled": "취소됨",
+      "requested": "요청 중",
+      "completed": "발행 중",
+      "downloadable": "다운로드 가능"
+    },
+    "billingDetail": "청구 내역",
+    "billingInfo": "청구 정보",
+
+    "insuranceCompany": "보험사",
+    "dentalClinic": "내원 치과",
+    "insuredPerson": "피보험자",
+    "mobile": "휴대폰 번호",
+    "occurrenceDate": "발병(사고)일자",
+    "accidentType": "사고유형",
+    "bankName": "은행명",
+    "accountNumber": "계좌번호",
+    "depositor": "예금주",
+
+    "optionsDocument": "선택 서류",
+    "medicalBillReceipt": "진료비 영수증",
+    "medicalFeeCalculation": "진료비 세부산정 내역서",
+
+    "payment": {
+      "title": "결제 내역",
+      "date": "결제일시",
+      "method": "결제 수단",
+      "info": "결제 정보",
+      "amount": "결제 금액",
+      "total": "총 결제 금액"
+    }
+  }
+}
