@@ -12,7 +12,7 @@ const { loginUser } = useAuthenticateUser()
 const router = useRouter()
 
 const kakao = window.Kakao
-const kakaoKey = '2e5498b10b9321c78e5e29b26bf7a0ae';
+const kakaoKey = '022ca9cc3018e1644672f8629e827670';
 onMounted(() => {
   kakao.init(kakaoKey);
 })

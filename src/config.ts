@@ -9,5 +9,5 @@ export const Conf = {
 
 // production
 // export const Conf = {
-//   apiBaseUrl: 'https://liferary-api.count.im'
+//   apiBaseUrl: 'https://api.scentdiah.com'
 // }

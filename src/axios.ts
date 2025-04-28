@@ -1,5 +1,6 @@
 import axios from 'axios';
 import type { AxiosInstance, AxiosResponse, InternalAxiosRequestConfig } from 'axios';
+import { Conf } from '@/config'
 
 const getAuthorizationToken = (): string => {
   const name = 'authorization=';
@@ -23,9 +24,7 @@ function addQueryToPath(path: string, params: Record<string, string>): string {
 }
 
 const instance: AxiosInstance = axios.create({
-  // baseURL: 'http://localhost:3000',
-  baseURL: 'https://alpha-api.scentdiah.com',
-  // baseURL: 'https://api.scentdiah.com',
+  baseURL: Conf.apiBaseUrl,
   timeout: 3000,
 });
 
@@ -40,7 +39,7 @@ instance.interceptors.request.use(
       config.headers['Authorization'] = `Bearer ${token}`;
     }
 
-    if ( document.location.host.startsWith('localhost') && document.location.href.search ) {
+    if ( document.location.host.startsWith('localhost') && window.location.search ) {
       const params = new URLSearchParams(window.location.search);
       if (params.has('subDomain')) {
         const subDomain = params.get('subDomain') as string;
