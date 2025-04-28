@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { type Ref, ref } from 'vue'
 import axios from '@/axios'
-import type { TciClinicInterface } from '@/types/TciClinicInterface'
+import type { TciClinicInterface, TciInterface } from '@/types/TciClinicInterface'
 
 export const useTci= defineStore('tciStore', () => {
   const tciClinics: Ref<TciClinicInterface[]> = ref([])
@@ -9,17 +9,11 @@ export const useTci= defineStore('tciStore', () => {
   const selectedTciClinic: Ref<TciClinicInterface | null> = ref(null)
   const searchedTciClinics: Ref<TciClinicInterface[]> = ref([])
 
-  const readyStatusCount: Ref<number> = ref(0)
-  const pendingStatusCount: Ref<number> = ref(0)
-  const completeStatusCount: Ref<number> = ref(0)
+  const selectedTci: Ref<TciInterface | null> = ref(null)
 
   async function fetchSearchedTciClinics(startAt: any, endAt: any) {
     await axios.get(`/api/v1/institutions/tcis?startAt=${startAt}&endAt=${endAt}`).then(res => {
       searchedTciClinics.value = res.data.clinics
-
-      readyStatusCount.value = res.data.clinics.filter((c: TciClinicInterface) => c.status === 0).length
-      pendingStatusCount.value = res.data.clinics.filter((c: TciClinicInterface) => c.status === 1).length
-      completeStatusCount.value = res.data.clinics.filter((c: TciClinicInterface) => c.status === 2).length
     })
   }
 
@@ -30,8 +24,14 @@ export const useTci= defineStore('tciStore', () => {
   }
 
   async function getSelectedTciClinic(tciClinicId: any) {
-    await axios.get(`/api/v1/institutions/tcis/${tciClinicId}`).then(res => {
+    await axios.get(`/api/v1/patients/tcis/${tciClinicId}`).then(res => {
       selectedTciClinic.value = res.data.clinic
+    })
+  }
+
+  async function getSelectedTci(tciClinicId: any, tciId: any) {
+    await axios.get(`/api/v1/patients/tcis/${tciClinicId}/tci/${tciId}`).then(res => {
+      selectedTci.value = res.data.tci
     })
   }
 
@@ -53,10 +53,6 @@ export const useTci= defineStore('tciStore', () => {
       const c = searchedTciClinics.value.find(( c: TciClinicInterface ) => c.id === tciClinicId)
       if (c) {
         c.status = status
-
-        readyStatusCount.value = searchedTciClinics.value.filter((c: TciClinicInterface) => c.status === 0).length
-        pendingStatusCount.value = searchedTciClinics.value.filter((c: TciClinicInterface) => c.status === 1).length
-        completeStatusCount.value = searchedTciClinics.value.filter((c: TciClinicInterface) => c.status === 2).length
       }
     })
   }
@@ -101,9 +97,6 @@ export const useTci= defineStore('tciStore', () => {
 
   return {
     searchedTciClinics,
-    readyStatusCount,
-    pendingStatusCount,
-    completeStatusCount,
     tciClinics,
     tciClinic,
     getSelectedTciClinic,
@@ -117,6 +110,8 @@ export const useTci= defineStore('tciStore', () => {
     setTciClinic,
     selectedTciClinic,
     getMYAllTciClinics,
-    createTciClinic
+    createTciClinic,
+    getSelectedTci,
+    selectedTci
   }
 })

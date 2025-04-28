@@ -37,7 +37,6 @@
   .badge-success {
     @apply bg-green-0 text-main;
   }
-
   .badge-warning {
     @apply bg-[#FFB80026] text-text02;
   }

@@ -161,7 +161,7 @@ function getStringFromState(state) {
             <span class="text-black-07 font-semibold text-xs leading-normal">{{
                 $t('applyHistory.billingDate')
               }}</span>
-              <span class="text-black-10 text-xs leading-normal">{{ clinic.createdAt }}</span>
+              <span class="text-black-10 text-xs leading-normal">{{ clinic.createdAt.toString().substring(0, 10) }}</span>
             </div>
             <RouterLink :to="ROUTERS.APPLY_DETAIL.replace(':id', clinic.id.toString())">
               <button class="btn btn-primary w-full mt-4">{{ $t('applyHistory.inDetail') }}</button>

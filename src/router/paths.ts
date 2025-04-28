@@ -13,6 +13,8 @@ export const ROUTERS = {
   APPLY_HISTORY: '/apply-history',
   APPLY_DETAIL: '/apply-history/:id',
 
+  TCI_DETAIL: '/tcis/:clinicId/detail/:tciId',
+
   AUTH_SUCCESS: '/auth/success',
   AUTH_FAILURE: '/auth/fail',
 }

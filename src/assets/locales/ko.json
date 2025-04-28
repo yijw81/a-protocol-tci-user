@@ -76,10 +76,10 @@
   },
 
   "applyHistory": {
-    "issuesDocument": "보험 서류 신청 내역",
+    "issuesDocument": "TCI 분석 결과",
     "checkApplicationDetails": "신청 내역 조회",
     "inDetail": "자세히",
-    "billingDate": "청구날짜"
+    "billingDate": "요청날짜"
   },
 
   "step00": {
@@ -129,18 +129,6 @@
     "requestDocumentPlaceholder": "서류를 선택해주세요"
   },
 
-  "step3": {
-    "title": "보험 서류 신청",
-    "guide": "청구 전 작성 내용을 확인해주세요",
-    "requestDocument": "요청서류",
-    "note": "요청 서류 중  유료 서류의 경우, 결제가 완료되어야 발급이 가능합니다"
-  },
-
-  "step4": {
-    "guide": "결제하기",
-    "agreeToPurchase": "상품, 가격, 할인정보, 유의사항 등을 확인하였으며 구매에 동의 합니다."
-  },
-
   "stepComplete": {
     "successMessage": "보험 서류 신청이 완료되었습니다",
     "applyAgencyInfo": "신청 기관 정보"
@@ -178,6 +166,39 @@
       "info": "결제 정보",
       "amount": "결제 금액",
       "total": "총 결제 금액"
+    }
+  },
+
+  "tciDetail": {
+    "state": {
+      "canceled": "취소됨",
+      "requested": "대기",
+      "completed": "분석중",
+      "downloadable": "완료"
+    },
+    "status": {
+      "ready": "촬영전",
+      "normal": "양호",
+      "warning": "주의",
+      "danger": "위험"
+    },
+    "tciNumber": "TCI 번호",
+    "shootingAt": "촬영일",
+    "updatedAt": "분석일",
+    "shootingExpert": "촬영자",
+    "analysisExpert": "분석자",
+    "tongueHealthScore": "혀 건강 점수",
+    "score": "점",
+    "digitalTci": "디지털 TCI",
+    "digitalTciPlaceholder": "전문가 의견을 남겨주세요.",
+    "btn": {
+      "ai": "AI 분석",
+      "direct": "직접 분석",
+      "reset": "점수RESET",
+      "save": "분석완료",
+      "reupload": "사진수정",
+      "upload": "사진촬영",
+      "complete": "분석완료"
     }
   }
 }

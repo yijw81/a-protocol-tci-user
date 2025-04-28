@@ -24,18 +24,18 @@ function snsLogin(type) {
   if (type === 'kakao') {
     this.kakao.Auth.authorize({
       redirectUri: `${redirectHost}/api/v1/patients/social/kakao`,
-      state: `${this.getReturnUrl()}`
+      state: `${getReturnUrl()}`
     });
   } else if (type === 'google') {
     const googleClientId =
       '1051624291217-hnhj2h7sb38aaad9cnbb2gib5lef70so.apps.googleusercontent.com';
     const redirectUrl = `${redirectHost}/api/v1/patients/social/google`;
-    location.href = `https://accounts.google.com/o/oauth2/v2/auth?scope=profile%20email&response_type=code&client_id=${googleClientId}&redirect_uri=${redirectUrl}&state=${this.getReturnUrl()}`;
+    location.href = `https://accounts.google.com/o/oauth2/v2/auth?scope=profile%20email&response_type=code&client_id=${googleClientId}&redirect_uri=${redirectUrl}&state=${getReturnUrl()}`;
   } else if (type === 'naver') {
     const naverClientId = 'zeoYolv0N8xHW5nOjYeq';
     const clientSecret = '8ItJQriP4W';
     const redirectUrl = `${redirectHost}/api/v1/patients/social/naver`;
-    location.href = `https://nid.naver.com/oauth2.0/authorize?response_type=code&client_id=${naverClientId}&redirect_uri=${redirectUrl}&state=${this.getReturnUrl()}`;
+    location.href = `https://nid.naver.com/oauth2.0/authorize?response_type=code&client_id=${naverClientId}&redirect_uri=${redirectUrl}&state=${getReturnUrl()}`;
   }
 }
 

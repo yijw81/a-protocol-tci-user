@@ -7,6 +7,7 @@ import ApplyHistoryDetailView from '@/views/ApplyHistory/ApplyHistoryDetailView.
 import ApplyTciView from '@/views/Apply/ApplyInsuranceView.vue'
 import PrivacyView from '@/views/Privacy/PrivacyView.vue'
 import TermsView from '@/views/Terms/TermsView.vue'
+import TciDetailView from '@/views/ApplyHistory/TciDetailView.vue'
 import { AuthState, useAuth } from '@/stores/Auth'
 // const { fetchUser } = useAuth()
 
@@ -143,20 +144,23 @@ const routes = [
         name: 'apply-tci',
         component: ApplyTciView,
         meta: {
-          title: 'Apply Insurance'
+          title: 'SCENTDIAH | TCI'
         }
       },
-
-
-
-
-
+      {
+        path: ROUTERS.TCI_DETAIL,
+        name: 'tci-detail',
+        component: TciDetailView,
+        meta: {
+          title: 'SCENTDIAH | TCI'
+        }
+      },
       {
         path: ROUTERS.APPLY_HISTORY,
         name: 'apply-history',
         component: ApplyHistoryView,
         meta: {
-          title: 'History'
+          title: 'SCENTDIAH | TCI'
         }
       },
       {
@@ -164,7 +168,7 @@ const routes = [
         name: 'apply-detail',
         component: ApplyHistoryDetailView,
         meta: {
-          title: 'Detail'
+          title: 'SCENTDIAH | TCI'
         }
       },
     ]

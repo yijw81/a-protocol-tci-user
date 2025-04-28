@@ -20,6 +20,7 @@ export interface TciClinicInterface {
 export interface TciInterface {
   id: number;
   tciNumber: string;
+  patientInstitutionId: number;
   patientId: number;
   institutionId: number;
   shootingAt: Date;
