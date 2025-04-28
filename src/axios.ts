@@ -23,8 +23,8 @@ function addQueryToPath(path: string, params: Record<string, string>): string {
 }
 
 const instance: AxiosInstance = axios.create({
-  // baseURL: 'http://localhost:3000',
-  baseURL: 'https://alpha-api.scentdiah.com',
+  baseURL: 'http://localhost:3000',
+  // baseURL: 'https://alpha-api.scentdiah.com',
   // baseURL: 'https://api.scentdiah.com',
   timeout: 3000,
 });

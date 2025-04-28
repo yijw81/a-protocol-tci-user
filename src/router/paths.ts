@@ -9,7 +9,7 @@ export const ROUTERS = {
   PRIVACY: '/privacy',
   TERMS: '/terms',
 
-  APPLY_TCI: '/apply-insurance',
+  APPLY_TCI: '/apply-tci',
   APPLY_HISTORY: '/apply-history',
   APPLY_DETAIL: '/apply-history/:id',
 

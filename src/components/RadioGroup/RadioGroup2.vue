@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useField } from 'vee-validate'
 import Radio from '@/components/Radio/Radio.vue'
-import type { HTMLAttributes } from 'vue'
 import { cn } from '@/lib/utils'
 import { defineProps, toRefs, useId, withDefaults } from 'vue'
+import type { HTMLAttributes } from 'vue'
 
 interface RadioOption {
   value: any
@@ -24,13 +24,22 @@ const props = withDefaults(defineProps<Props>(), {
   label: ''
 })
 
-const { modelValue } = toRefs(props)
+const emit = defineEmits<{
+  (e: 'update:modelValue', value: any): void
+}>()
 
+const { modelValue } = toRefs(props)
 const { name } = toRefs(props)
 const id = useId()
-const { errorMessage } = useField<string>(name.value ? name.value : (id as string), undefined, {
+
+const { errorMessage } = useField<string>(name.value ? name.value : id, undefined, {
   syncVModel: true
 })
+
+// radio에서 값이 바뀔 때 바로 emit
+function onChange(value: any) {
+  emit('update:modelValue', value)
+}
 </script>
 
 <template>
@@ -50,7 +59,8 @@ const { errorMessage } = useField<string>(name.value ? name.value : (id as strin
           :label="option.label"
           :name="props.name"
           class="flex-1"
-          v-model="modelValue"
+          :model-value="modelValue"
+          @update:modelValue="onChange"
         />
       </div>
       <p v-if="errorMessage" class="text-xs leading-normal text-sub_red">{{ errorMessage }}</p>

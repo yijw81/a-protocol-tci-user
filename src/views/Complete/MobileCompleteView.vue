@@ -18,7 +18,7 @@ onMounted(async () => {
   const _insuranceClaim = getCookie('insuranceClaim')
   if (_insuranceClaim == null) {
     alert('잘못된 접근입니다.')
-    await router.push('/apply-insurance')
+    await router.push('/apply-tci')
   }
 
   const status = route.query.status
@@ -33,15 +33,15 @@ onMounted(async () => {
     } catch (e :any) {
       alert('잘못된 접근입니다.')
       console.error(e)
-      await router.push('/apply-insurance')
+      await router.push('/apply-tci')
     } finally {
       localStorage.removeItem('insuranceClaim')
     }
     router.push('/payment/complete')
   } else if (code && code == '01') {
-    router.push('/apply-insurance')
+    router.push('/apply-tci')
   } else {
-    router.push(`/apply-insurance?msg=${message}`)
+    router.push(`/apply-tci?msg=${message}`)
   }
 })
 </script>

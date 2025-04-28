@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import DentistIcon from '@/components/Icons/DentistIcon.vue'
 interface Props {
-  id: number
-  clinicName: string
-  doctorName: string
-  address: string
+  id?: number
+  clinicName?: string
+  doctorName?: string
+  address?: string
   imageUrl?: string
   selectedId?: null | number
 }

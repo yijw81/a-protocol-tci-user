@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
+import { computed, type HTMLAttributes } from 'vue'
 import { useField } from 'vee-validate'
 import { cn } from '@/lib/utils'
 import { defineProps, toRefs, useId } from 'vue'
-import { PatientStatus, type Patient } from '@/types/Patient'
 import MoreIcon from '@/components/Icons/MoreIcon.vue'
+import { useI18n } from 'vue-i18n'
 
 import {
   DropdownMenu,
@@ -12,21 +12,33 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
+import type { PatientInstitutionInterface } from '@/types/PatientInstitutionInterface'
 
 interface Props {
-  patient: Patient
+  patientInstitution: PatientInstitutionInterface
   name: string
   class?: HTMLAttributes['class']
+  status: string
   value: any
 }
 
 const props = defineProps<Props>()
+const { t } = useI18n()
+
+const emits = defineEmits(['menuClicked'])
 
 const id = useId()
 const { name } = toRefs(props)
 const { checked, handleChange } = useField(name.value ? name.value : (id as string), undefined, {
   type: 'radio',
   checkedValue: props.value
+})
+
+const getAge = computed(() => {
+  const birth = new Date(props.patientInstitution.birth)
+  const now = new Date()
+  const age = now.getFullYear() - birth.getFullYear()
+  return age
 })
 </script>
 
@@ -54,15 +66,11 @@ const { checked, handleChange } = useField(name.value ? name.value : (id as stri
       <div class="flex items-center gap-2">
         <div class="rounded-full bg-main size-1.5"></div>
         <span class="font-semibold text-sm leading-normal text-black-11">{{
-          props.patient.name
-        }}</span>
+            props.patientInstitution.name
+          }}</span>
       </div>
       <div class="flex items-center gap-2">
-        <span class="text-green-03 text-xs leading-normal">{{
-          props.patient.assignedHygienist
-            ? props.patient.assignedHygienist
-            : $t('common.unspecified')
-        }}</span>
+        <!--        <span class="text-green-03 text-xs leading-normal">{{ t('chart-new.common.unspecified') }}</span>-->
         <DropdownMenu>
           <DropdownMenuTrigger class="">
             <button class="size-5 flex items-center justify-center"><MoreIcon /></button>
@@ -70,32 +78,26 @@ const { checked, handleChange } = useField(name.value ? name.value : (id as stri
           <DropdownMenuContent
             side="bottom"
             align="end"
-            class="p-2 rounded min-w-[213px] divide-x-0 divide-y-0 shadow-[0px_2px_8px_0px_#A5A5A533]"
+            class="p-2 rounded min-w-[100px] divide-x-0 divide-y-0 shadow-[0px_2px_8px_0px_#A5A5A533]"
           >
-            <DropdownMenuItem
-              v-if="props.patient.status !== PatientStatus.ACCEPTED"
-              class="text-black-10 rounded"
-              >{{ $t('treatmentPlan.changeToAccepted') }}</DropdownMenuItem
-            >
-            <DropdownMenuItem
-              v-if="props.patient.status !== PatientStatus.ANALYSIS_WAITING"
-              class="text-black-10 rounded"
-              >{{ $t('treatmentPlan.changeToAnalysisWaiting') }}</DropdownMenuItem
-            >
-            <DropdownMenuItem
-              v-if="props.patient.status !== PatientStatus.ANALYSIS_COMPLETED"
-              class="text-black-10 rounded"
-              >{{ $t('treatmentPlan.changeToAnalysisComplete') }}</DropdownMenuItem
-            >
+            <DropdownMenuItem class="text-black-10 rounded" @click="emits('menuClicked', value, 'cancel')">
+              {{ t('applications.treatmentPlan.button.cancel') }}
+            </DropdownMenuItem>
+            <DropdownMenuItem class="text-black-10 rounded" v-if="status == 'ready'" @click="emits('menuClicked', value, 'accept')">
+              {{ t('applications.treatmentPlan.button.accept') }}
+            </DropdownMenuItem>
+            <DropdownMenuItem class="text-black-10 rounded" v-else-if="status == 'pending'" @click="emits('menuClicked', value, 'delete')">
+              {{ t('applications.treatmentPlan.button.delete') }}
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
     </div>
-    <div class="flex items-center justify-between">
+    <div class="mt-2 flex items-center justify-between">
       <span class="text-green-03 text-xs leading-normal"
-        >{{ props.patient.gender }}/{{ $t('common.age', { age: props.patient.age }) }}</span
+      >{{ patientInstitution.gender == 0 ? '남자' : '여자' }}/{{ t('applications.age', { age: getAge }) }}</span
       >
-      <span class="text-green-03 text-xs leading-normal">{{ props.patient.phone }}</span>
+      <span class="text-green-03 text-xs leading-normal">{{ props.patientInstitution.phoneNumber }}</span>
     </div>
   </label>
 </template>

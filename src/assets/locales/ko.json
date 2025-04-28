@@ -1,9 +1,11 @@
 {
   "common": {
+    "welcome": "TCI에 오신 걸 환영합니다",
+
+
     "document": "치아보험서류",
     "download": "다운로드",
     "cancel": "취소",
-    "welcome": "치아CheA에 오신 걸 환영합니다",
     "id": "아이디",
     "id_placeholder": "아이디를 입력해주세요",
     "idAvailable": "사용가능한 아이디입니다",
@@ -66,6 +68,11 @@
     "checkHistory": "TCI 결과 조회",
     "whatNew": "새로운 소식",
     "noNews": "아직 새로운 소식이 없어요"
+  },
+
+  "signin": {
+    "title": "로그인/회원가입",
+    "description": "간편하게 SNS로 시작하세요."
   },
 
   "applyHistory": {

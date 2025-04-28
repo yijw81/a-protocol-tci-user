@@ -1,81 +1,175 @@
 <script setup lang="ts">
 import MobileLayout from '@/layouts/MobileLayout.vue'
-import type { GeneralInsuranceInfo } from '@/types/insurance'
-import { AppliedDocumentState } from '@/types/insurance'
-import { useI18n } from 'vue-i18n'
-import { cn } from '@/utils'
+import { computed, onMounted, ref, toRefs, watch } from 'vue'
+import { useTci } from '@/stores/Tci/useTci'
+import PatientRadio from '@/components/Radio/PatientRadio.vue'
+import { useRouter } from 'vue-router'
+import { cn } from '@/lib/utils'
 import { ROUTERS } from '@/router/paths'
-import { useInsuranceClaimStore } from '@/stores/Insurance/useInsuranceClaimStore'
-import { onMounted, toRefs } from 'vue'
-const { fetchInsuranceClaimList } = useInsuranceClaimStore()
-const { insuranceClaims } = toRefs(useInsuranceClaimStore())
 
-onMounted(() => {
-  fetchInsuranceClaimList()
+const { getMYAllTciClinics, updateTciClinicStatus } = useTci()
+const { tciClinics } = toRefs(useTci())
+
+const startDate = ref<string | null>(null)
+const endDate = ref<string | null>(null)
+
+const router = useRouter()
+
+watch(startDate, async (newStartDate) => {
+  if (endDate.value != null && newStartDate != null) {
+    const sDate = new Date(newStartDate)
+    const eDate = new Date(endDate.value)
+
+    if ((eDate.getTime() - sDate.getTime()) > 0) {
+      await getList(sDate, eDate)
+    }
+  }
 })
 
-const { t } = useI18n()
+watch(endDate, async (newEndDate) => {
+  if (startDate.value != null && newEndDate != null) {
+    const eDate = new Date(newEndDate)
+    const sDate = new Date(startDate.value)
 
-function getStringFromState(state: number) {
+    if ((eDate.getTime() - sDate.getTime()) > 0) {
+      await getList(sDate, eDate)
+    }
+  }
+})
+
+onMounted(async () => {
+  const now = new Date()
+  const startAt = new Date()
+  startAt.setDate(startAt.getDate() - 7)
+  await getList(startAt, now)
+})
+
+async function getList(startAt, endAt) {
+  await getMYAllTciClinics(formatDate(startAt), formatDate(endAt))
+}
+
+function formatDate(date: Date): string {
+  return date.toISOString().split('T')[0] // "YYYY-MM-DD"
+}
+
+function setDate(type: number) {
+  const now = new Date()
+  const date = new Date() // startDate 계산용
+
+  switch (type) {
+    case 1:
+      date.setMonth(date.getMonth() - 1)
+      startDate.value = formatDate(date)
+      endDate.value = formatDate(now)
+      break
+    case 2:
+      date.setMonth(date.getMonth() - 3)
+      startDate.value = formatDate(date)
+      endDate.value = formatDate(now)
+      break
+    case 3:
+      date.setMonth(date.getMonth() - 6)
+      startDate.value = formatDate(date)
+      endDate.value = formatDate(now)
+      break
+    case 4:
+      startDate.value = ''
+      endDate.value = ''
+      break
+  }
+}
+
+function moveToDetail(clinic) {
+  if (clinic.status != 0) {
+    router.push(`/clinics/${clinic.id}`)
+  }
+}
+
+watch(tciClinics, (newVal) => {
+  console.log(newVal)
+})
+
+function getStringFromState(state) {
   switch (state) {
     case -1:
-      return t('insuranceDocument.state.canceled')
+      return '취소'
     case 0:
-      return t('insuranceDocument.state.requested')
+      return '대기'
     case 1:
-      return t('insuranceDocument.state.completed')
+      return '접수'
     case 2:
-      return t('insuranceDocument.state.downloadable')
+      return '완료'
   }
 }
 </script>
 
 <template>
-  <MobileLayout :title="$t('applyHistory.issuesDocument')">
-    <div class="px-6 pb-6">
-      <h3 class="text-black-11 font-semibold text-base leading-normal">
-        {{ $t('applyHistory.checkApplicationDetails') }}
-      </h3>
-      <div class="flex flex-col gap-4 mt-6">
-        <div
-          class="py-3 px-4 rounded-[8px] border border-black-04"
-          v-for="claim in insuranceClaims"
-          :key="claim.id"
-        >
-          <div class="flex items-center gap-2">
+  <MobileLayout title="TCI 분석 결과">
+
+    <div class="text-sm">
+      <section class="p-2 border-[#EDEDED] border-b">
+        <div class="grid grid-cols-4 gap-x-3">
+          <div class="col-span-1">
+            <button @click="setDate(1)" class="py-2 border-[#EDEDED] border bg-white rounded-md w-full">
+              1개월
+            </button>
+          </div>
+          <div class="col-span-1">
+            <button @click="setDate(2)" class="py-2 border-[#EDEDED] border bg-white rounded-md w-full">
+              3개월
+            </button>
+          </div>
+          <div class="col-span-1">
+            <button @click="setDate(3)" class="py-2 border-[#EDEDED] border bg-white rounded-md w-full">
+              6개월
+            </button>
+          </div>
+          <div class="col-span-1">
+            <button @click="setDate(4)" class="py-2 border-[#EDEDED] border bg-white rounded-md w-full">
+              직접입력
+            </button>
+          </div>
+        </div>
+
+        <div class="p-4 flex gap-x-4 justify-center items-center">
+          <input type="date" v-model="startDate" class="border border-[#EDEDED] py-2 px-4 rounded-md flex-1" />
+          <span>-</span>
+          <input type="date" v-model="endDate" class="border border-[#EDEDED] py-2 px-4 rounded-md flex-1" />
+        </div>
+      </section>
+
+      <section class="p-4 border-[#EDEDED] border-b">
+        <div class="mt-4 grid grid-rows-1 gap-y-3">
+          <div class="p-4 border rounded-sm border-[#EDEDED]" v-for="clinic in tciClinics" :key="clinic.id">
+            <div class="flex items-center gap-2">
             <span class="text-black-11 font-semibold text-sm leading-normal">{{
-              claim.institution.name
-            }}</span>
-            <span
-              :class="
+                clinic?.institution?.name
+              }}</span>
+              <span
+                :class="
                 cn('badge text-[0.625rem] font-semibold leading-normal', {
-                  'badge-warning': claim.status === 0,
-                  'badge-success': claim.status === 1,
-                  'badge-primary': claim.status === 2
+                  'badge-warning': clinic.status === 0,
+                  'badge-success': clinic.status === 1,
+                  'badge-primary': clinic.status === 2
                 })
               "
-              >{{ getStringFromState(claim.status) }}</span
-            >
-          </div>
+              >{{ getStringFromState(clinic.status) }}</span
+              >
+            </div>
 
-          <div class="flex items-center gap-4 mt-2">
+            <div class="flex items-center gap-4 mt-2">
             <span class="text-black-07 font-semibold text-xs leading-normal">{{
-              $t('applyHistory.billingDate')
-            }}</span>
-            <span class="text-black-10 text-xs leading-normal">{{ claim.createdAt }}</span>
+                $t('applyHistory.billingDate')
+              }}</span>
+              <span class="text-black-10 text-xs leading-normal">{{ clinic.createdAt }}</span>
+            </div>
+            <RouterLink :to="ROUTERS.APPLY_DETAIL.replace(':id', clinic.id.toString())">
+              <button class="btn btn-primary w-full mt-4">{{ $t('applyHistory.inDetail') }}</button>
+            </RouterLink>
           </div>
-          <RouterLink :to="ROUTERS.APPLY_DETAIL.replace(':id', claim.id.toString())">
-            <button class="btn btn-primary w-full mt-4">{{ $t('applyHistory.inDetail') }}</button>
-          </RouterLink>
         </div>
-
-        <div v-if="insuranceClaims.length == 0">
-          <p>신청내역이 없습니다.</p>
-          <RouterLink :to="ROUTERS.APPLY_TCI">
-            <button class="btn btn-primary w-full mt-4">치아보험 서류신청하기</button>
-          </RouterLink>
-        </div>
-      </div>
+      </section>
     </div>
+
   </MobileLayout>
 </template>

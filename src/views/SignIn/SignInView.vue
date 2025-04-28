@@ -1,39 +1,52 @@
 <script setup lang="ts">
-import TextField from '@/components/TextField/TextField.vue'
 import { ROUTERS } from '@/router/paths'
-import { useForm } from 'vee-validate'
-import { loginValidationSchema } from '@/utils/validation'
 import { useAuthenticateUser } from '@/composables/Auth'
 import { useRouter } from 'vue-router'
+import { Conf } from '@/config'
 
 import { useAuth } from '@/stores/Auth/useAuth'
-import { ref } from 'vue'
+import { onMounted } from 'vue'
 const { login, user } = useAuth()
-
-const { handleSubmit } = useForm({
-  validationSchema: loginValidationSchema,
-  initialValues: {
-    ID: '',
-    password: ''
-  }
-})
 
 const { loginUser } = useAuthenticateUser()
 const router = useRouter()
 
-const showPassword = ref(false)
-
-const onSubmit = handleSubmit(async (values) => {
-  try {
-    // const user = await loginUser(values.ID, values.password)
-    let _user = await login(values.ID, values.password)
-    if (_user) {
-      router.replace(ROUTERS.HOME)
-    }
-  } catch (error) {
-    console.error(error)
-  }
+const kakao = window.Kakao
+const kakaoKey = '2e5498b10b9321c78e5e29b26bf7a0ae';
+onMounted(() => {
+  kakao.init(kakaoKey);
 })
+
+
+function snsLogin(type) {
+  const redirectHost = Conf.apiBaseUrl;
+
+  if (type === 'kakao') {
+    this.kakao.Auth.authorize({
+      redirectUri: `${redirectHost}/api/v1/patients/social/kakao`,
+      state: `${this.getReturnUrl()}`
+    });
+  } else if (type === 'google') {
+    const googleClientId =
+      '1051624291217-hnhj2h7sb38aaad9cnbb2gib5lef70so.apps.googleusercontent.com';
+    const redirectUrl = `${redirectHost}/api/v1/patients/social/google`;
+    location.href = `https://accounts.google.com/o/oauth2/v2/auth?scope=profile%20email&response_type=code&client_id=${googleClientId}&redirect_uri=${redirectUrl}&state=${this.getReturnUrl()}`;
+  } else if (type === 'naver') {
+    const naverClientId = 'zeoYolv0N8xHW5nOjYeq';
+    const clientSecret = '8ItJQriP4W';
+    const redirectUrl = `${redirectHost}/api/v1/patients/social/naver`;
+    location.href = `https://nid.naver.com/oauth2.0/authorize?response_type=code&client_id=${naverClientId}&redirect_uri=${redirectUrl}&state=${this.getReturnUrl()}`;
+  }
+}
+
+function getReturnUrl() {
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.has('url')) {
+    return urlParams.get('url');
+  }
+
+  return '/';
+}
 </script>
 
 <template>
@@ -41,7 +54,7 @@ const onSubmit = handleSubmit(async (values) => {
     class="bg-gradient-to-r from-[#E4F6F3] via-[#B9E1DB] to-[#ECECD7] min-h-screen w-full flow-root"
   >
     <h1 class="gradient-text font-semibold text-[2.5rem] leading-[1.172] mt-[16.5vh] pl-10">
-      치아CheA
+      TCI
     </h1>
     <p class="font-semibold text-xs leading-normal text-[#70807F] mt-4 pl-10">
       {{ $t('common.welcome') }}
@@ -49,46 +62,21 @@ const onSubmit = handleSubmit(async (values) => {
     <div
       class="rounded-[1rem] bg-gradient-to-r from-[#FFFFFF66] to-[#FFFFFF29] w-[87%] mx-auto py-8 px-6 mt-[7.5vh]"
     >
-      <form class="flex flex-col gap-6">
-        <TextField
-          name="ID"
-          :label="$t('common.id')"
-          :placeholder="$t('common.id_placeholder')"
-          input-styles="bg-[#FFFFFF99]"
-          label-styles="font-semibold"
-        />
-        <TextField
-          name="password"
-          :label="$t('common.password')"
-          :placeholder="$t('common.password_placeholder')"
-          input-styles="bg-[#FFFFFF99]"
-          label-styles="font-semibold"
-          :type="showPassword ? 'text' : 'password'"
-          @enter="() => {
-            onSubmit()
-          }"
-        >
-          <template v-slot:icon>
-            <img src="/images/eye.svg" alt="eye" class="w-6 h-6 cursor-pointer" @click="showPassword = !showPassword" v-if="showPassword" />
-            <img src="/images/eye-slash.svg" alt="eye-slash" class="w-6 h-6 cursor-pointer" @click="showPassword = !showPassword" v-else />
-          </template>
-        </TextField>
-        <div class="flex justify-between">
-          <RouterLink to="/auth/find-id" class="text-xs leading-normal text-main">
-            {{ $t('common.findId') }}
-          </RouterLink>
+      <div class="text-center">
+        <p class="text-base font-semibold">{{ $t('signin.title') }}</p>
+        <p class="text-sm">{{ $t('signin.description') }}</p>
 
-          <RouterLink to="/auth/find-password" class="text-xs leading-normal text-main">
-            {{ $t('common.findPassword') }}
-          </RouterLink>
+        <div class="mt-6">
+          <div class="bg-kakao flex justify-center py-2 rounded-md cursor-pointer" @click="snsLogin('kakao')">
+            <img src="/images/signin/kakao.svg" alt="kakao" class="w-5 h-5 mr-2" />
+            <span>카카오로 시작하기</span>
+          </div>
+
+          <div class="bg-google flex justify-center py-2 rounded-md cursor-pointer mt-2" @click="snsLogin('google')">
+            <img src="/images/signin/google.svg" alt="kakao" class="w-5 h-5 mr-2" />
+            <span>구글로 시작하기</span>
+          </div>
         </div>
-      </form>
-      <button class="btn btn-primary mt-4 w-full" type="button" @click="onSubmit">
-        {{ $t('common.login') }}
-      </button>
-      <div class="flex items-center justify-center gap-2 mt-4 text-xs">
-        <span>{{ $t('common.dontHaveAccount') }}</span>
-        <RouterLink :to="ROUTERS.SIGNUP" class="text-main">{{ $t('common.signUp') }}</RouterLink>
       </div>
     </div>
   </div>

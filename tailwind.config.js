@@ -34,6 +34,9 @@ module.exports = {
     },
     extend: {
       colors: {
+        kakao: '#FEE500',
+        google: '#F2F2F2',
+
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',

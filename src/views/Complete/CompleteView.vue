@@ -47,7 +47,7 @@ onMounted(async () => {
   if (_insuranceClaim == null) {
     alert('잘못된 접근입니다!!')
     console.error('No insurance claim found in localStorage')
-    await router.push('/apply-insurance')
+    await router.push('/apply-tci')
   }
 
   try {
@@ -57,7 +57,7 @@ onMounted(async () => {
   } catch (e :any) {
     alert('잘못된 접근입니다.')
     console.error(e)
-    await router.push('/apply-insurance')
+    await router.push('/apply-tci')
   } finally {
     // localStorage.removeItem('insuranceClaim')
     removeCookie('insuranceClaim')

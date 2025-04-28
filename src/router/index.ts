@@ -4,7 +4,7 @@ import SignInView from '@/views/SignIn/SignInView.vue'
 import SignUpView from '@/views/SignUp/SignUpView.vue'
 import ApplyHistoryView from '@/views/ApplyHistory/ApplyHistoryView.vue'
 import ApplyHistoryDetailView from '@/views/ApplyHistory/ApplyHistoryDetailView.vue'
-import ApplyInsuranceView from '@/views/ApplyInsurance/ApplyInsuranceView.vue'
+import ApplyTciView from '@/views/Apply/ApplyInsuranceView.vue'
 import PrivacyView from '@/views/Privacy/PrivacyView.vue'
 import TermsView from '@/views/Terms/TermsView.vue'
 import { AuthState, useAuth } from '@/stores/Auth'
@@ -22,14 +22,8 @@ import AuthSuccessView from '@/views/Auth/SuccessView.vue'
 import AuthFailView from '@/views/Auth/FailView.vue'
 
 const routes = [
-  {
-    path: ROUTERS.SIGNIN,
-    name: 'signin',
-    component: SignInView,
-    meta: {
-      title: 'Clinic Signin'
-    }
-  },
+
+
   {
     path: ROUTERS.FINDID,
     name: 'findid',
@@ -62,22 +56,7 @@ const routes = [
       title: 'Clinic Signup'
     }
   },
-  {
-    path: ROUTERS.TERMS,
-    name: 'terms',
-    component: TermsView,
-    meta: {
-      title: '이용약관'
-    }
-  },
-  {
-    path: ROUTERS.PRIVACY,
-    name: 'privacy',
-    component: PrivacyView,
-    meta: {
-      title: '개인정보 처리 방침'
-    }
-  },
+
   {
     path: ROUTERS.WELCOME,
     name: 'welcome',
@@ -128,21 +107,50 @@ const routes = [
     },
     children: [
       {
+        path: ROUTERS.SIGNIN,
+        name: 'signin',
+        component: SignInView,
+        meta: {
+          title: 'SCENTDIAH | TCI'
+        }
+      },
+      {
+        path: ROUTERS.TERMS,
+        name: 'terms',
+        component: TermsView,
+        meta: {
+          title: 'SCENTDIAH | TCI'
+        }
+      },
+      {
+        path: ROUTERS.PRIVACY,
+        name: 'privacy',
+        component: PrivacyView,
+        meta: {
+          title: 'SCENTDIAH | TCI'
+        }
+      },
+      {
         path: ROUTERS.HOME,
         name: 'home',
         component: HomeView,
         meta: {
-          title: 'A-Protocol Clinic'
+          title: 'SCENTDIAH | TCI'
         }
       },
       {
         path: ROUTERS.APPLY_TCI,
-        name: 'apply-insurance',
-        component: ApplyInsuranceView,
+        name: 'apply-tci',
+        component: ApplyTciView,
         meta: {
           title: 'Apply Insurance'
         }
       },
+
+
+
+
+
       {
         path: ROUTERS.APPLY_HISTORY,
         name: 'apply-history',
