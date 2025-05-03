@@ -4,7 +4,7 @@ import SearchIcon from '@/components/Icons/SearchIcon.vue'
 import { defineEmits, onMounted, ref, toRefs, watch } from 'vue'
 
 import { ROUTERS } from '@/router/paths'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import ClinicInfo from '@/components/ApplyInsuranceDetails/ClinicInfo.vue'
 import TextField from '../TextField/TextField.vue'
 import { useInstitution } from '@/stores/Institution/useInstitution'
@@ -17,21 +17,35 @@ const { getMYAllTciClinics } = useTci()
 const { tciClinics } = toRefs(useTci())
 const { fetchUser } = useAuth()
 const { user } = toRefs(useAuth())
-const { fetchInstitutionList } = useInstitution()
+const { fetchInstitutionList, getInstitutionById } = useInstitution()
 const searchInput = ref('')
+
+const route = useRoute()
 
 const recentClaim = ref<TciClinicInterface|null>(null)
 onMounted(async () => {
+  if (route.query.institutionId) {
+    await getInstitutionById(route.query.institutionId)
+  }
+
   if (user.value != null) {
-    await getMYAllTciClinics(user.value.id)
+    const now = new Date()
+    const before = new Date()
+    before.setDate(now.getDate() - 7)
+
+    await getMYAllTciClinics(before, now)
   } else {
     await fetchUser()
   }
 })
 
-watch(user, (newVal) => {
+watch(user, async (newVal) => {
   if (newVal != null) {
-    getMYAllTciClinics(newVal.id)
+    const now = new Date()
+    const before = new Date()
+    before.setDate(now.getDate() - 7)
+
+    await getMYAllTciClinics(before, now)
   }
 })
 
@@ -56,10 +70,10 @@ function handleBackToHome() {
 }
 
 const showEmptyList = ref(false)
-const institutionList = ref<any[]>([])
+const { institutionList } = toRefs(useInstitution())
 watch(() => searchInput.value, async (value) => {
   if (value.length > 0) {
-    institutionList.value = await fetchInstitutionList(value)
+    await fetchInstitutionList(value)
   }
 })
 

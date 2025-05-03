@@ -17,4 +17,5 @@ export const ROUTERS = {
 
   AUTH_SUCCESS: '/auth/success',
   AUTH_FAILURE: '/auth/fail',
+  INVITE_INSTITUTION: '/invites'
 }

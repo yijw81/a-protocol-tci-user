@@ -22,7 +22,7 @@ function snsLogin(type) {
   const redirectHost = Conf.apiBaseUrl;
 
   if (type === 'kakao') {
-    this.kakao.Auth.authorize({
+    kakao.Auth.authorize({
       redirectUri: `${redirectHost}/api/v1/patients/social/kakao`,
       state: `${getReturnUrl()}`
     });

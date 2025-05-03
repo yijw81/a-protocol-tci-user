@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import axios from '@/axios'
 
 export const useInstitution = defineStore('institutionStore', () => {
-  const institutionList = ref([])
+  const institutionList = ref<any[]>([])
   const query = ref('')
 
   async function fetchInstitutionList(q) {
@@ -19,8 +19,16 @@ export const useInstitution = defineStore('institutionStore', () => {
     return institutionList.value
   }
 
+  async function getInstitutionById(id) {
+    await axios.get(`/api/v1/patients/institutions/${id}`).then(res => {
+      const data: any = res.data
+      institutionList.value = [data.institution]
+    })
+  }
+
   return {
     institutionList,
-    fetchInstitutionList
+    fetchInstitutionList,
+    getInstitutionById
   }
 })
