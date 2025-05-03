@@ -87,7 +87,7 @@
   },
 
   "step0": {
-    "title": "치아보험 서류 신청",
+    "title": "TCI 신청",
     "checkBeforeInsuranceClaim": "보험 청구 전 아래 내용을 확인해주세요",
     "agreeProvideDocument": "[필수] 치아보험서류 제공을 위한 상세 동의서",
     "chooseInsuranceCompany": "보험사 선택",
