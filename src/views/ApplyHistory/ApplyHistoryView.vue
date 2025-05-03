@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import dayjs from 'dayjs'
+import utc from 'dayjs/plugin/utc'
 import MobileLayout from '@/layouts/MobileLayout.vue'
 import { computed, onMounted, ref, toRefs, watch } from 'vue'
 import { useTci } from '@/stores/Tci/useTci'
@@ -37,10 +39,11 @@ watch(endDate, async (newEndDate) => {
   }
 })
 
+dayjs.extend(utc)
 onMounted(async () => {
-  const now = new Date()
-  const startAt = new Date()
-  startAt.setDate(startAt.getDate() - 7)
+  const startAt = dayjs().subtract(7, 'day').format('YYYY-MM-DD')
+  const now = dayjs().format('YYYY-MM-DD')
+
   await getList(startAt, now)
 })
 
@@ -60,17 +63,17 @@ function setDate(type: number) {
     case 1:
       date.setMonth(date.getMonth() - 1)
       startDate.value = formatDate(date)
-      endDate.value = formatDate(now)
+      endDate.value = dayjs().format('YYYY-MM-DD')
       break
     case 2:
       date.setMonth(date.getMonth() - 3)
       startDate.value = formatDate(date)
-      endDate.value = formatDate(now)
+      endDate.value = dayjs().format('YYYY-MM-DD')
       break
     case 3:
       date.setMonth(date.getMonth() - 6)
       startDate.value = formatDate(date)
-      endDate.value = formatDate(now)
+      endDate.value = dayjs().format('YYYY-MM-DD')
       break
     case 4:
       startDate.value = ''
