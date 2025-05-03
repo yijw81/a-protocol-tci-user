@@ -103,7 +103,7 @@
   },
 
   "step1": {
-    "title": "치아보험 서류 신청",
+    "title": "TCI 신청",
     "guide": "보험 기본 정보 입력",
     "reason": "보험금 청구 사유",
     "reasonPlaceholder": "사유를 선택해주세요",
@@ -123,7 +123,7 @@
   },
 
   "step2": {
-    "title": "보험 서류 신청",
+    "title": "TCI 신청",
     "guide": "요청 서류 정보 입력",
     "requestDocument": "치과 발행 요청 서류",
     "requestDocumentPlaceholder": "서류를 선택해주세요"
