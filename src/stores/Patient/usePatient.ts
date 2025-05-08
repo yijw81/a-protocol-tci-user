@@ -7,6 +7,7 @@ export const usePatient = defineStore('patientStore', () => {
     let institutionId = null
     await axios.post(`/api/v1/patients/accept-invite`, { code }).then(res => {
       institutionId = res.data.institutionId
+    }).catch(e => {
     })
 
     return institutionId

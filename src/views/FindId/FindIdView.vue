@@ -66,7 +66,7 @@ const onSubmit = handleSubmit(async (values) => {
     class="bg-gradient-to-r from-[#E4F6F3] via-[#B9E1DB] to-[#ECECD7] min-h-screen w-full flow-root"
   >
     <h1 class="gradient-text font-semibold text-[2.5rem] leading-[1.172] mt-[16.5vh] pl-10">
-      치아CheA
+      센트디아
     </h1>
     <p class="font-semibold text-xs leading-normal text-[#70807F] mt-4 pl-10">
       {{ $t('common.welcome') }}

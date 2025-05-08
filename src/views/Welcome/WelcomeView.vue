@@ -19,7 +19,7 @@ const router = useRouter()
       {{ user?.name }}님, 환영합니다.
     </p>
     <p class="font-semibold text-lg leading-normal text-[#70807F] mt-2">
-      <span class="text-main">치아CheA</span> 회원가입이 완료되었습니다.
+      <span class="text-main">센트디아</span> 회원가입이 완료되었습니다.
     </p>
 
     <img
@@ -29,13 +29,6 @@ const router = useRouter()
     />
 
     <div class="flex flex-col justify-center items-center">
-      <button
-        class="bg-[#3CB5B2] text-white font-normal text-sm leading-normal w-[200px] h-[40px] rounded-[8px] mt-10"
-        @click="router.push(ROUTERS.APPLY_TCI)"
-      >
-        치아보험서류 신청하기
-      </button>
-
       <button
         class="text-[#70807F] border border-[#70807F] font-normal text-sm leading-normal w-[200px] h-[40px] rounded-[8px] mt-4"
         @click="router.push(ROUTERS.HOME)"

@@ -1,13 +1,14 @@
 import { ROUTERS } from '@/router/paths'
 import HomeView from '@/views/Home/HomeView.vue'
-import SignInView from '@/views/SignIn/SignInView.vue'
-import SignUpView from '@/views/SignUp/SignUpView.vue'
+import SignInView from '@/views/SignIn/SignInView3.vue'
+import SignUpView from '@/views/SignUp/SignUpView2.vue'
 import ApplyHistoryView from '@/views/ApplyHistory/ApplyHistoryView.vue'
 import ApplyHistoryDetailView from '@/views/ApplyHistory/ApplyHistoryDetailView.vue'
 import ApplyTciView from '@/views/Apply/ApplyInsuranceView.vue'
 import PrivacyView from '@/views/Privacy/PrivacyView.vue'
 import TermsView from '@/views/Terms/TermsView.vue'
 import TciDetailView from '@/views/ApplyHistory/TciDetailView.vue'
+import InviteView from '@/views/Invite/InviteView.vue'
 import { AuthState, useAuth } from '@/stores/Auth'
 // const { fetchUser } = useAuth()
 
@@ -23,8 +24,6 @@ import AuthSuccessView from '@/views/Auth/SuccessView.vue'
 import AuthFailView from '@/views/Auth/FailView.vue'
 
 const routes = [
-
-
   {
     path: ROUTERS.FINDID,
     name: 'findid',
@@ -171,6 +170,14 @@ const routes = [
           title: 'SCENTDIAH | TCI'
         }
       },
+      {
+        path: ROUTERS.INVITE_INSTITUTION,
+        name: 'invite-institution',
+        component: InviteView,
+        meta: {
+          title: 'SCENTDIAH | TCI'
+        }
+      }
     ]
   }
 ]

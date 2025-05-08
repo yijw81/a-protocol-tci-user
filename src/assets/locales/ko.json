@@ -21,6 +21,10 @@
     "change": "변경하기",
 
     "signUp2": "회원가입",
+    "address": "주소",
+    "addressPlaceHolder": "주소를 입력해주세요",
+    "detailAddressPlaceHolder2": "상세 주소를 입력해주세요",
+    "search": "검색",
     "name": "이름",
     "name_placeholder": "이름을 입력해주세요",
     "mobile": "휴대전화 번호",

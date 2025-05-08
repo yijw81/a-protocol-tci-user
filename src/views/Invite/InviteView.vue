@@ -12,6 +12,7 @@ import { usePatient } from '@/stores/Patient/usePatient'
 
 const { user, authState } = toRefs(useAuth())
 const { acceptInvite } = usePatient()
+const { fetchUser } = useAuth()
 
 const route = useRoute()
 const router = useRouter()
@@ -19,14 +20,17 @@ const router = useRouter()
 onMounted(async () => {
   const code = route.query.code as string
   if (code == null) {
-    location.href = '/'
+    router.push(ROUTERS.HOME)
   }
 
+  await fetchUser()
+
   if (user.value) {
-    const institutionId = await acceptInvite(code)
-    router.push(ROUTERS.APPLY_TCI+`?institutionId=${institutionId}`)
+    await acceptInvite(code)
+    router.push(ROUTERS.HOME)
   } else {
-    router.push(ROUTERS.SIGNIN+`?url=${ROUTERS.INVITE_INSTITUTION}&code=${code}`)
+    const encodedUrl = encodeURI(`redirect=${ROUTERS.INVITE_INSTITUTION}?code=${code}`)
+    router.push(ROUTERS.SIGNIN+`?${encodedUrl}`)
   }
 })
 </script>

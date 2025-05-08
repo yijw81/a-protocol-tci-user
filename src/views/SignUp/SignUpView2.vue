@@ -6,9 +6,10 @@ import { ROUTERS } from '@/router/paths'
 import crypto from 'crypto'
 import AuthPhoneNumberInput from '@/components/AuthPhoneNumberInput/AuthPhoneNumberInput.vue'
 import CheckIcon from '@/components/Icons/CheckIcon.vue'
+import AddressTextField from '@/components/AddressTextField/AddressTextField.vue'
 
 import { onMounted, type Ref, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { registrationValidationSchema } from '@/utils/validation'
 import { useForm } from 'vee-validate'
 import axios from '@/axios'
@@ -16,15 +17,16 @@ import axios from '@/axios'
 import { useAuth } from '@/stores/Auth/useAuth'
 const { signup, user } = useAuth()
 
-const { values, handleSubmit, errors } = useForm({
+const { values, handleSubmit, errors, setFieldValue } = useForm({
   initialValues: {
     name: '',
     phoneNumber: '',
     loginUserId: '',
     password: '',
     verifyPassword: '',
-    email: '',
-    ci: '',
+    zipcode: '',
+    address: '',
+    addressDetail: '',
   },
   validationSchema: registrationValidationSchema
 })
@@ -32,22 +34,6 @@ const { values, handleSubmit, errors } = useForm({
 const authInfo: Ref<{mid: string, mTxId: string, authHash: string}> = ref({mid: '', mTxId: '', authHash: ''})
 
 onMounted(async() => {
-  const storageAuthInfo = localStorage.getItem('authInfo')
-  if (storageAuthInfo) {
-    const { name, phone, birth, ci } = JSON.parse(storageAuthInfo)
-    values.name = name
-    values.phoneNumber = phone
-    values.ci = ci
-    verifyInfo.value.ci = ci
-    verifyInfo.value.phoneNumber = phone
-    verifyInfo.value.birth = birth
-  }
-
-  await axios.get('/api/v1/patients/auth/auth-hash').then(res => {
-    authInfo.value.mid = res.data.mid
-    authInfo.value.mTxId = res.data.mTxId
-    authInfo.value.authHash = res.data.authHash
-  })
 })
 
 const isPhoneValid = ref(false)
@@ -55,14 +41,25 @@ const phoneInputRef = ref<HTMLInputElement | null>(null)
 
 const onSubmit = handleSubmit(async () => {
   // if (!isPhoneValid.value) return
-  const _user = await signup(values, verifyInfo.value)
+  const _user = await signup(values, {})
   if (_user) {
-    // @ts-ignore
-    await router.push(ROUTERS.WELCOME)
+    const returnUrl = getReturnUrl()
+    console.log('returnUrl: ', returnUrl)
+    router.push(returnUrl)
   }
 
   // isRegisterSuccessfully.value = true
 })
+
+const route = useRoute()
+function getReturnUrl() {
+  const redirect = route.query.redirect as string
+  if (redirect) {
+    return redirect
+  }
+
+  return ROUTERS.WELCOME
+}
 
 const handleClickRegistration = async () => {
   // @ts-ignore
@@ -180,6 +177,10 @@ async function getUserInfo(impUid) {
 }
 
 const showPassword = ref(false)
+
+function _setFieldValue(field: "name" | "phoneNumber" | "loginUserId" | "password" | "verifyPassword" | "zipcode" | "address" | "addressDetail", value: any) {
+  setFieldValue(field, value)
+}
 </script>
 
 <template>
@@ -193,38 +194,8 @@ const showPassword = ref(false)
   </header>
   <form class="px-6 pb-10 flex flex-col gap-6" v-if="!isRegisterSuccessfully">
     <TextField
-      name="name"
-      :label="$t('common.name')"
-      :placeholder="$t('common.name_placeholder')"
-      label-styles="font-semibold"
-    />
-    <TextField
       name="ci"
       type="hidden"
-    />
-    <TextField
-      name="phoneNumber"
-      type="hidden"
-    />
-    <AuthPhoneNumberInput
-      ref="phoneInputRef"
-      :send-authentication-code="
-        async (phoneNumber: string) => {
-          // Handle sending authentication code here.
-          await certificateByInicis();
-          return verifyInfo.ci;
-        }
-      "
-      :confirm-authentication-code="
-        async () => {
-          // Handle confirming authentication code here. If failed, please throw an error.
-        }
-      "
-      @valid-phone-number="
-        (phoneNumber) => {
-          //This is a callback function that is called when the inputted phone number is valid.
-        }
-      "
     />
     <div class="flex flex-col gap-4">
       <label class="text-sm leading-normal text-black-08 font-semibold">{{
@@ -273,12 +244,33 @@ const showPassword = ref(false)
       label-styles="font-semibold"
     />
     <TextField
-      name="email"
-      :label="$t('common.email')"
-      :placeholder="$t('common.email_placeholder')"
-      type="email"
+      name="name"
+      :label="$t('common.name')"
+      :placeholder="$t('common.name_placeholder')"
       label-styles="font-semibold"
     />
+    <TextField
+      name="phoneNumber"
+      :label="$t('common.phone')"
+      :placeholder="$t('common.mobile_placeholder')"
+      type="text"
+      label-styles="font-semibold"
+    />
+    <div class="flex-1">
+      <AddressTextField
+        name="address"
+        :label="$t('common.address')"
+        :placeholder="$t('common.addressPlaceHolder')"
+        :button-label="$t('common.searchByZipCode')"
+        @update-zipcode="(zipcode) => { _setFieldValue('zipcode', zipcode) }"
+      />
+      <TextField
+        name="addressDetail"
+        :placeholder="$t('common.detailAddressPlaceHolder2')"
+        class="mt-4"
+      />
+    </div>
+
     <div class="flex flex-col gap-4">
       <label class="text-sm leading-normal text-black-08 font-semibold">{{
           $t('common.agreeTermAndCondition')
