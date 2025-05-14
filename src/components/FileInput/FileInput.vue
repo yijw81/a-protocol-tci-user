@@ -24,7 +24,7 @@ const emit = defineEmits(['change'])
 </script>
 
 <template>
-  <label class="btn btn-outline text-xs">
+  <label class="btn btn-outline text-xs relative overflow-hidden">
     <input
       type="file"
       :name="props.name"
@@ -32,15 +32,8 @@ const emit = defineEmits(['change'])
       :accept="props.accept"
       :multiple="props.multiple"
       :disabled="props.disabled"
-      :class="
-        cn(
-          'hidden',
-          {
-            'cursor-not-allowed': props.disabled
-          },
-          props.class
-        )
-      "
+      class="absolute inset-0 opacity-0 cursor-pointer"
+      capture="environment"
       @change="(e) => emit('change', e)"
     />
     <PhotoIcon /> {{ $t('common.selectPhoto') }}
