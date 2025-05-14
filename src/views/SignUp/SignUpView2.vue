@@ -44,7 +44,6 @@ const onSubmit = handleSubmit(async () => {
   const _user = await signup(values, {})
   if (_user) {
     const returnUrl = getReturnUrl()
-    console.log('returnUrl: ', returnUrl)
     router.push(returnUrl)
   }
 
@@ -181,6 +180,10 @@ const showPassword = ref(false)
 function _setFieldValue(field: "name" | "phoneNumber" | "loginUserId" | "password" | "verifyPassword" | "zipcode" | "address" | "addressDetail", value: any) {
   setFieldValue(field, value)
 }
+
+watch(errors, (newErrors) => {
+  console.log('폼 유효성 오류:', newErrors)
+})
 </script>
 
 <template>

@@ -9,6 +9,7 @@ import PrivacyView from '@/views/Privacy/PrivacyView.vue'
 import TermsView from '@/views/Terms/TermsView.vue'
 import TciDetailView from '@/views/ApplyHistory/TciDetailView.vue'
 import InviteView from '@/views/Invite/InviteView.vue'
+import SelfCheckView from '@/views/SelfCheck/DetailView.vue'
 import { AuthState, useAuth } from '@/stores/Auth'
 // const { fetchUser } = useAuth()
 
@@ -177,7 +178,15 @@ const routes = [
         meta: {
           title: 'SCENTDIAH | TCI'
         }
-      }
+      },
+      {
+        path: ROUTERS.SELF_CHECK,
+        name: 'self-check',
+        component: SelfCheckView,
+        meta: {
+          title: 'SCENTDIAH | TCI'
+        }
+      },
     ]
   }
 ]

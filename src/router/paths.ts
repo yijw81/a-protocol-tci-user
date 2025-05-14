@@ -15,6 +15,8 @@ export const ROUTERS = {
 
   TCI_DETAIL: '/tcis/:clinicId/detail/:tciId',
 
+  SELF_CHECK: '/self-check',
+
   AUTH_SUCCESS: '/auth/success',
   AUTH_FAILURE: '/auth/fail',
   INVITE_INSTITUTION: '/invites'

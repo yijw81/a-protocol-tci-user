@@ -55,7 +55,7 @@ watch(user, (newVal) => {
 
 function setUserInfo() {
   patientInfo.value.name = user.value.name
-  patientInfo.value.birth = user.value.birth
+  patientInfo.value.birth = user.value.birth.replaceAll('.', '')
   patientInfo.value.gender = user.value.gender
   patientInfo.value.phoneNumber = user.value.phoneNumber
 }

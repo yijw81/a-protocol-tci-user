@@ -88,11 +88,11 @@ function moveTo(path: string) {
       </div>
     </div>
 
-    <div class="relative flex gap-4">
+    <div class="relative grid grid-cols-2 gap-4">
       <div
         class="absolute left-1/2 -translate-x-1/2 bottom-0 translate-y-1/2 size-[90px] rounded-full bg-gradient-to-r from-[#E4F6F3] via-[#B9E1DB] to-[#ECECD7] blur-2xl"
       ></div>
-      <button @click="moveTo(ROUTERS.APPLY_TCI)" class="flex-1 relative text-left">
+      <button @click="moveTo(ROUTERS.APPLY_TCI)" class="relative text-left">
         <div
           class="bg-white rounded-[1rem] shadow-[0px_4px_10px_0px_#3CB5B20D] px-[17px] pt-[26px] pb-[20px] h-full text-balance whitespace-pre-line"
         >
@@ -108,7 +108,7 @@ function moveTo(path: string) {
           </div>
         </div>
       </button>
-      <button @click="moveTo(ROUTERS.APPLY_HISTORY)" class="flex-1 relative text-left">
+      <button @click="moveTo(ROUTERS.APPLY_HISTORY)" class="relative text-left">
         <div
           class="bg-white rounded-[1rem] shadow-[0px_4px_10px_0px_#3CB5B20D] px-[17px] pt-[26px] pb-[20px] h-full whitespace-pre-line"
         >
@@ -117,6 +117,18 @@ function moveTo(path: string) {
           }}</span>
           <div class="flex justify-end mt-6">
             <img src="@/assets/images/main/main-image3.png" alt="history" class="w-[50px] h-auto" />
+          </div>
+        </div>
+      </button>
+      <button @click="moveTo(ROUTERS.SELF_CHECK)" class="relative text-left">
+        <div
+          class="bg-white rounded-[1rem] shadow-[0px_4px_10px_0px_#3CB5B20D] px-[17px] pt-[26px] pb-[20px] h-full whitespace-pre-line"
+        >
+          <span class="font-semibold text-[0.9375rem] text-black-11">{{
+              $t('home.checkAi')
+            }}</span>
+          <div class="flex justify-end mt-6">
+            <img src="@/assets/images/main/main-image5.png" alt="ai" class="w-[50px] h-auto" />
           </div>
         </div>
       </button>

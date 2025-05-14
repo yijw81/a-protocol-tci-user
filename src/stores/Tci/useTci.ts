@@ -10,6 +10,7 @@ export const useTci= defineStore('tciStore', () => {
   const searchedTciClinics: Ref<TciClinicInterface[]> = ref([])
 
   const selectedTci: Ref<TciInterface | null> = ref(null)
+  const selfCheckTci: Ref<TciInterface | null> = ref(null)
 
   async function fetchSearchedTciClinics(startAt: any, endAt: any) {
     await axios.get(`/api/v1/institutions/tcis?startAt=${startAt}&endAt=${endAt}`).then(res => {
@@ -95,6 +96,12 @@ export const useTci= defineStore('tciStore', () => {
     return clinicId
   }
 
+  async function createSelfCheckTci(params: any) {
+    await axios.post(`/api/v1/patients/tcis/self-check`, params, {timeout: 20000}).then(res => {
+      selfCheckTci.value = res.data.tci
+    })
+  }
+
   return {
     searchedTciClinics,
     tciClinics,
@@ -112,6 +119,8 @@ export const useTci= defineStore('tciStore', () => {
     getMYAllTciClinics,
     createTciClinic,
     getSelectedTci,
-    selectedTci
+    selectedTci,
+    createSelfCheckTci,
+    selfCheckTci,
   }
 })

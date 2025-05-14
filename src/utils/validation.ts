@@ -19,6 +19,7 @@ export const registrationValidationSchema = yup.object({
     .string()
     .required('비밀번호를 입력해주세요.')
     .oneOf([yup.ref('password')], '비밀번호가 일치하지 않습니다.'),
+  address: yup.string()
 })
 
 export const insuranceStep0FormValidationSchema = yup.object({
