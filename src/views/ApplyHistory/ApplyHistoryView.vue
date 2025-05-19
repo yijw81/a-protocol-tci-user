@@ -40,24 +40,30 @@ watch(endDate, async (newEndDate) => {
 })
 
 dayjs.extend(utc)
-onMounted(async () => {
-  const startAt = dayjs().subtract(7, 'day').format('YYYY-MM-DD')
-  const now = dayjs().format('YYYY-MM-DD')
 
-  await getList(startAt, now)
+onMounted(async () => {
+  const startAt = dayjs().subtract(1, 'month')
+  const now = dayjs()
+
+  startDate.value = startAt.format('YYYY-MM-DD')
+  endDate.value = now.format('YYYY-MM-DD')
+
+  await getList(startAt.toDate(), now.toDate())
 })
 
-async function getList(startAt, endAt) {
-  await getMYAllTciClinics(formatDate(startAt), formatDate(endAt))
+async function getList(startAt: Date | string, endAt: Date | string) {
+  const s = typeof startAt === 'string' ? startAt : formatDate(startAt)
+  const e = typeof endAt === 'string' ? endAt : formatDate(endAt)
+  await getMYAllTciClinics(s, e)
 }
 
 function formatDate(date: Date): string {
-  return date.toISOString().split('T')[0] // "YYYY-MM-DD"
+  return date.toISOString().split('T')[0]
 }
 
 function setDate(type: number) {
   const now = new Date()
-  const date = new Date() // startDate 계산용
+  const date = new Date()
 
   switch (type) {
     case 1:
@@ -108,7 +114,6 @@ function getStringFromState(state) {
 
 <template>
   <MobileLayout title="TCI 분석 결과">
-
     <div class="text-sm">
       <section class="p-2 border-[#EDEDED] border-b">
         <div class="grid grid-cols-4 gap-x-3">
@@ -145,27 +150,29 @@ function getStringFromState(state) {
         <div class="mt-4 grid grid-rows-1 gap-y-3">
           <div class="p-4 border rounded-sm border-[#EDEDED]" v-for="clinic in tciClinics" :key="clinic.id">
             <div class="flex items-center gap-2">
-            <span class="text-black-11 font-semibold text-sm leading-normal">{{
-                clinic?.institution?.name
-              }}</span>
+              <span class="text-black-11 font-semibold text-sm leading-normal">{{
+                  clinic?.institution?.name
+                }}</span>
               <span
                 :class="
-                cn('badge text-[0.625rem] font-semibold leading-normal', {
-                  'badge-warning': clinic.status === 0,
-                  'badge-success': clinic.status === 1,
-                  'badge-primary': clinic.status === 2
-                })
-              "
-              >{{ getStringFromState(clinic.status) }}</span
-              >
+                  cn('badge text-[0.625rem] font-semibold leading-normal', {
+                    'badge-warning': clinic.status === 0,
+                    'badge-success': clinic.status === 1,
+                    'badge-primary': clinic.status === 2
+                  })
+                "
+              >{{ getStringFromState(clinic.status) }}</span>
             </div>
 
             <div class="flex items-center gap-4 mt-2">
-            <span class="text-black-07 font-semibold text-xs leading-normal">{{
-                $t('applyHistory.billingDate')
-              }}</span>
-              <span class="text-black-10 text-xs leading-normal">{{ clinic.createdAt.toString().substring(0, 10) }}</span>
+              <span class="text-black-07 font-semibold text-xs leading-normal">
+                {{ $t('applyHistory.billingDate') }}
+              </span>
+              <span class="text-black-10 text-xs leading-normal">
+                {{ clinic.createdAt.toString().substring(0, 10) }}
+              </span>
             </div>
+
             <RouterLink :to="ROUTERS.APPLY_DETAIL.replace(':id', clinic.id.toString())">
               <button class="btn btn-primary w-full mt-4">{{ $t('applyHistory.inDetail') }}</button>
             </RouterLink>
@@ -173,6 +180,5 @@ function getStringFromState(state) {
         </div>
       </section>
     </div>
-
   </MobileLayout>
 </template>

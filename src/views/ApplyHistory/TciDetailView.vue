@@ -191,7 +191,7 @@ async function saveTci() {
           <TextField :model-value="analysisAt" :disabled="true" label-styles="m-0 text-xs" input-styles="bg-black-02 disabled:bg-black-02 text-xs" class="flex-1" />
         </div>
 
-        <div class="flex gap-4">
+        <div class="flex gap-4" v-if="scoreType != 'ai'">
           <TextField :model-value="selectedTci?.shootingExpert?.name" :disabled="true" label-styles="m-0 text-xs" input-styles="bg-black-02 disabled:bg-black-02 text-xs" class="flex-1" />
           <TextField :model-value="selectedTci?.analysisExpert?.name" :disabled="true" label-styles="m-0 text-xs" input-styles="bg-black-02 disabled:bg-black-02 text-xs" class="flex-1" />
         </div>
