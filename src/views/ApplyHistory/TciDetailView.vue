@@ -98,7 +98,7 @@ watch(calculateTciScore, (newScore) => {
 const getState = computed(() => {
   if (tciState.value === TCIResult.GOOD) return t('tciDetail.status.normal')
   if (tciState.value === TCIResult.WARNING) return t('tciDetail.status.warning')
-  if (tciState.value === TCIResult.CAUTION) return t('tciDetail.status.alert')
+  if (tciState.value === TCIResult.CAUTION) return t('tciDetail.status.danger')
   return ''
 })
 

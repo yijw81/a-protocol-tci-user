@@ -1,6 +1,6 @@
 import { ROUTERS } from '@/router/paths'
 import HomeView from '@/views/Home/HomeView.vue'
-import SignInView from '@/views/SignIn/SignInView3.vue'
+import SignInView from '@/views/SignIn/SignInView.vue'
 import SignUpView from '@/views/SignUp/SignUpView2.vue'
 import ApplyHistoryView from '@/views/ApplyHistory/ApplyHistoryView.vue'
 import ApplyHistoryDetailView from '@/views/ApplyHistory/ApplyHistoryDetailView.vue'
