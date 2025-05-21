@@ -1,15 +1,40 @@
 <script setup lang="ts">
+import TextField from '@/components/TextField/TextField.vue'
 import { ROUTERS } from '@/router/paths'
+import { useForm } from 'vee-validate'
+import { loginValidationSchema } from '@/utils/validation'
 import { useAuthenticateUser } from '@/composables/Auth'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { Conf } from '@/config'
 
 import { useAuth } from '@/stores/Auth/useAuth'
-import { onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 const { login, user } = useAuth()
+
+const { handleSubmit } = useForm({
+  validationSchema: loginValidationSchema,
+  initialValues: {
+    ID: '',
+    password: ''
+  }
+})
 
 const { loginUser } = useAuthenticateUser()
 const router = useRouter()
+const route = useRoute()
+
+const showPassword = ref(false)
+
+const onSubmit = handleSubmit(async (values) => {
+  try {
+    let _user = await login(values.ID, values.password)
+    if (_user) {
+      router.push(getReturnUrl())
+    }
+  } catch (error) {
+    console.error(error)
+  }
+})
 
 const kakao = window.Kakao
 const kakaoKey = '022ca9cc3018e1644672f8629e827670';
@@ -17,6 +42,14 @@ onMounted(() => {
   kakao.init(kakaoKey);
 })
 
+function getReturnUrl() {
+  const redirect = route.query.redirect as string
+  if (redirect) {
+    return redirect
+  }
+
+  return ROUTERS.HOME
+}
 
 function snsLogin(type) {
   const redirectHost = Conf.apiBaseUrl;
@@ -38,15 +71,6 @@ function snsLogin(type) {
     location.href = `https://nid.naver.com/oauth2.0/authorize?response_type=code&client_id=${naverClientId}&redirect_uri=${redirectUrl}&state=${getReturnUrl()}`;
   }
 }
-
-function getReturnUrl() {
-  const urlParams = new URLSearchParams(window.location.search);
-  if (urlParams.has('url')) {
-    return urlParams.get('url');
-  }
-
-  return '/';
-}
 </script>
 
 <template>
@@ -54,7 +78,7 @@ function getReturnUrl() {
     class="bg-gradient-to-r from-[#E4F6F3] via-[#B9E1DB] to-[#ECECD7] min-h-screen w-full flow-root"
   >
     <h1 class="gradient-text font-semibold text-[2.5rem] leading-[1.172] mt-[16.5vh] pl-10">
-      TCI
+      센트디아
     </h1>
     <p class="font-semibold text-xs leading-normal text-[#70807F] mt-4 pl-10">
       {{ $t('common.welcome') }}
@@ -62,21 +86,69 @@ function getReturnUrl() {
     <div
       class="rounded-[1rem] bg-gradient-to-r from-[#FFFFFF66] to-[#FFFFFF29] w-[87%] mx-auto py-8 px-6 mt-[7.5vh]"
     >
-      <div class="text-center">
-        <p class="text-base font-semibold">{{ $t('signin.title') }}</p>
-        <p class="text-sm">{{ $t('signin.description') }}</p>
+      <form class="flex flex-col gap-6">
+        <TextField
+          name="ID"
+          :label="$t('common.id')"
+          :placeholder="$t('common.id_placeholder')"
+          input-styles="bg-[#FFFFFF99]"
+          label-styles="font-semibold"
+        />
+        <TextField
+          name="password"
+          :label="$t('common.password')"
+          :placeholder="$t('common.password_placeholder')"
+          input-styles="bg-[#FFFFFF99]"
+          label-styles="font-semibold"
+          :type="showPassword ? 'text' : 'password'"
+          @enter="() => {
+            onSubmit()
+          }"
+        >
+          <template v-slot:icon>
+            <img src="/images/eye.svg" alt="eye" class="w-6 h-6 cursor-pointer" @click="showPassword = !showPassword" v-if="showPassword" />
+            <img src="/images/eye-slash.svg" alt="eye-slash" class="w-6 h-6 cursor-pointer" @click="showPassword = !showPassword" v-else />
+          </template>
+        </TextField>
+        <div class="flex justify-between">
+          <RouterLink to="/auth/find-id" class="text-xs leading-normal text-main">
+            {{ $t('common.findId') }}
+          </RouterLink>
 
-        <div class="mt-6">
-          <div class="bg-kakao flex justify-center py-2 rounded-md cursor-pointer" @click="snsLogin('kakao')">
-            <img src="/images/signin/kakao.svg" alt="kakao" class="w-5 h-5 mr-2" />
-            <span>카카오로 시작하기</span>
-          </div>
-
-          <div class="bg-google flex justify-center py-2 rounded-md cursor-pointer mt-2" @click="snsLogin('google')">
-            <img src="/images/signin/google.svg" alt="kakao" class="w-5 h-5 mr-2" />
-            <span>구글로 시작하기</span>
-          </div>
+          <RouterLink to="/auth/find-password" class="text-xs leading-normal text-main">
+            {{ $t('common.findPassword') }}
+          </RouterLink>
         </div>
+      </form>
+      <button class="btn btn-primary mt-4 w-full" type="button" @click="onSubmit">
+        {{ $t('common.login') }}
+      </button>
+
+      <div class="mt-6">
+        <div class="flex items-center justify-center gap-4">
+          <!-- 구글 로그인 버튼 -->
+          <button
+            class="flex items-center gap-2 px-4 py-2 border border-[#ddd] rounded-lg bg-white hover:bg-gray-100 transition text-sm w-full justify-center"
+            @click="snsLogin('google')"
+          >
+            <img src="/images/signin/google.svg" alt="Google" class="w-5 h-5" />
+            <span>Google로<br/> 로그인</span>
+          </button>
+
+          <!-- 카카오 로그인 버튼 -->
+          <button
+            class="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FEE500] hover:bg-[#ffeb3b] transition text-sm w-full justify-center"
+            @click="snsLogin('kakao')"
+          >
+            <img src="/images/signin/kakao.svg" alt="Kakao" class="w-5 h-5" />
+            <span class="text-[#3C1E1E]">카카오로<br/> 로그인</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center gap-2 mt-4 text-xs">
+        <span>{{ $t('common.dontHaveAccount') }}</span>
+        <RouterLink :to="ROUTERS.SIGNUP+`?redirect=${getReturnUrl()}`" class="text-main">{{ $t('common.signUp') }}</RouterLink>
       </div>
     </div>
   </div>
