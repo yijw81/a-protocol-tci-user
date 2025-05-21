@@ -64,7 +64,7 @@ function snsLogin(type) {
   } else if (type === 'google') {
     const googleClientId =
       '1051624291217-hnhj2h7sb38aaad9cnbb2gib5lef70so.apps.googleusercontent.com';
-    const redirectUrl = `${redirectHost}/api/v1/patients/tci/social/google/tci`;
+    const redirectUrl = `${redirectHost}/api/v1/patients/social/google/tci`;
     location.href = `https://accounts.google.com/o/oauth2/v2/auth?scope=profile%20email&response_type=code&client_id=${googleClientId}&redirect_uri=${redirectUrl}&state=${getReturnUrl()}`;
   } else if (type === 'naver') {
     const naverClientId = 'zeoYolv0N8xHW5nOjYeq';
