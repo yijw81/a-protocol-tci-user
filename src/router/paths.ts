@@ -2,6 +2,7 @@ export const ROUTERS = {
   HOME: '/',
   SIGNIN: '/auth/signin',
   SIGNUP: '/auth/signup',
+  SIGNUP_FORM: '/auth/signup/form',
   WELCOME: '/auth/welcome',
   FINDID: '/auth/find-id',
   FINDPASSWORD: '/auth/find-password',

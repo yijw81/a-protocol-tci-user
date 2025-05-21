@@ -39,7 +39,9 @@ const onSubmit = handleSubmit(async (values) => {
 const kakao = window.Kakao
 const kakaoKey = '022ca9cc3018e1644672f8629e827670';
 onMounted(() => {
-  kakao.init(kakaoKey);
+  if (!kakao.isInitialized()) {
+    kakao.init(kakaoKey);
+  }
 })
 
 function getReturnUrl() {
@@ -56,18 +58,18 @@ function snsLogin(type) {
 
   if (type === 'kakao') {
     kakao.Auth.authorize({
-      redirectUri: `${redirectHost}/api/v1/patients/social/kakao`,
+      redirectUri: `${redirectHost}/api/v1/patients/social/kakao/tci`,
       state: `${getReturnUrl()}`
     });
   } else if (type === 'google') {
     const googleClientId =
       '1051624291217-hnhj2h7sb38aaad9cnbb2gib5lef70so.apps.googleusercontent.com';
-    const redirectUrl = `${redirectHost}/api/v1/patients/social/google`;
+    const redirectUrl = `${redirectHost}/api/v1/patients/tci/social/google/tci`;
     location.href = `https://accounts.google.com/o/oauth2/v2/auth?scope=profile%20email&response_type=code&client_id=${googleClientId}&redirect_uri=${redirectUrl}&state=${getReturnUrl()}`;
   } else if (type === 'naver') {
     const naverClientId = 'zeoYolv0N8xHW5nOjYeq';
     const clientSecret = '8ItJQriP4W';
-    const redirectUrl = `${redirectHost}/api/v1/patients/social/naver`;
+    const redirectUrl = `${redirectHost}/api/v1/patients/social/naver/tci`;
     location.href = `https://nid.naver.com/oauth2.0/authorize?response_type=code&client_id=${naverClientId}&redirect_uri=${redirectUrl}&state=${getReturnUrl()}`;
   }
 }
@@ -77,7 +79,7 @@ function snsLogin(type) {
   <div
     class="bg-gradient-to-r from-[#E4F6F3] via-[#B9E1DB] to-[#ECECD7] min-h-screen w-full flow-root"
   >
-    <h1 class="gradient-text font-semibold text-[2.5rem] leading-[1.172] mt-[16.5vh] pl-10">
+    <h1 class="gradient-text font-semibold text-[2.5rem] leading-[1.172] mt-[10.5vh] pl-10">
       센트디아
     </h1>
     <p class="font-semibold text-xs leading-normal text-[#70807F] mt-4 pl-10">

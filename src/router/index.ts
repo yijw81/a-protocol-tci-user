@@ -10,6 +10,7 @@ import TermsView from '@/views/Terms/TermsView.vue'
 import TciDetailView from '@/views/ApplyHistory/TciDetailView.vue'
 import InviteView from '@/views/Invite/InviteView.vue'
 import SelfCheckView from '@/views/SelfCheck/DetailView.vue'
+import SignUpStepView from '@/views/SignUp/SignUpStepView.vue'
 import { AuthState, useAuth } from '@/stores/Auth'
 // const { fetchUser } = useAuth()
 
@@ -30,7 +31,6 @@ const routes = [
     name: 'findid',
     component: FindIdView,
     meta: {
-      title: 'FindId'
     }
   },
   {
@@ -38,7 +38,6 @@ const routes = [
     name: 'resetPassword',
     component: ResetPasswordView,
     meta: {
-      title: 'Reset Password'
     }
   },
   {
@@ -46,24 +45,27 @@ const routes = [
     name: 'findPassword',
     component: FindPasswordView,
     meta: {
-      title: 'FindPassword'
+    }
+  },
+  {
+    path: ROUTERS.SIGNUP_FORM,
+    name: 'signup_form',
+    component: SignUpView,
+    meta: {
     }
   },
   {
     path: ROUTERS.SIGNUP,
     name: 'signup',
-    component: SignUpView,
+    component: SignUpStepView,
     meta: {
-      title: 'Clinic Signup'
     }
   },
-
   {
     path: ROUTERS.WELCOME,
     name: 'welcome',
     component: WelcomeView,
     meta: {
-      title: '치아CheA'
     }
   },
   {
@@ -86,7 +88,6 @@ const routes = [
     name: 'auth-success',
     component: AuthSuccessView,
     meta: {
-      title: 'Che-A'
     }
   },
   {
@@ -94,7 +95,6 @@ const routes = [
     name: 'auth-fail',
     component: AuthFailView,
     meta: {
-      title: 'Che-A'
     }
   },
 
@@ -112,7 +112,6 @@ const routes = [
         name: 'signin',
         component: SignInView,
         meta: {
-          title: 'SCENTDIAH | TCI'
         }
       },
       {
@@ -120,7 +119,6 @@ const routes = [
         name: 'terms',
         component: TermsView,
         meta: {
-          title: 'SCENTDIAH | TCI'
         }
       },
       {
@@ -128,7 +126,6 @@ const routes = [
         name: 'privacy',
         component: PrivacyView,
         meta: {
-          title: 'SCENTDIAH | TCI'
         }
       },
       {
@@ -136,7 +133,6 @@ const routes = [
         name: 'home',
         component: HomeView,
         meta: {
-          title: 'SCENTDIAH | TCI'
         }
       },
       {
@@ -144,7 +140,6 @@ const routes = [
         name: 'apply-tci',
         component: ApplyTciView,
         meta: {
-          title: 'SCENTDIAH | TCI'
         }
       },
       {
@@ -152,7 +147,6 @@ const routes = [
         name: 'tci-detail',
         component: TciDetailView,
         meta: {
-          title: 'SCENTDIAH | TCI'
         }
       },
       {
@@ -160,7 +154,6 @@ const routes = [
         name: 'apply-history',
         component: ApplyHistoryView,
         meta: {
-          title: 'SCENTDIAH | TCI'
         }
       },
       {
@@ -168,7 +161,6 @@ const routes = [
         name: 'apply-detail',
         component: ApplyHistoryDetailView,
         meta: {
-          title: 'SCENTDIAH | TCI'
         }
       },
       {
@@ -176,7 +168,6 @@ const routes = [
         name: 'invite-institution',
         component: InviteView,
         meta: {
-          title: 'SCENTDIAH | TCI'
         }
       },
       {
@@ -184,7 +175,6 @@ const routes = [
         name: 'self-check',
         component: SelfCheckView,
         meta: {
-          title: 'SCENTDIAH | TCI'
         }
       },
     ]

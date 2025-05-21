@@ -20,6 +20,6 @@ onMounted(() => {
   }
 
   localStorage.setItem('authInfo', JSON.stringify(info))
-  router.push(ROUTERS.SIGNUP)
+  router.push(ROUTERS.SIGNUP_FORM)
 })
 </script>
