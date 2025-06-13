@@ -49,44 +49,99 @@ function moveTo(path: string) {
 </script>
 
 <template>
-  <header class="py-4 z-9999 sticky top-0 left-0 bg-green-1 z-[25]">
-    <div class="px-6 py-0.5 flex justify-between items-center">
-      <p class="h-[25px] font-semibold text-base">TCI</p>
+  <header class="py-4 sticky top-0 left-0 bg-green-1 z-[50] shadow-md">
+    <div class="px-6 flex justify-between items-center">
+      <!-- 로고 및 타이틀 -->
+<!--      <h1 class="text-xl font-bold text-black-11">ScentDIAH</h1>-->
+      <img src="@/assets/images/logo.png" alt="history" class="h-[20px]" />
 
-      <div class="relative" @click="showModal = !showModal">
-        <div v-if="showModal" class="absolute top-10 right-0 bg-white rounded-[8px] shadow-[0px_4px_10px_0px_#3CB5B20D]">
-          <button v-if="authState == AuthState.AUTHENTICATED" class="flex w-max items-center py-2 px-3 text-sm font-medium duration-300 ease-in-out hover:text-primary lg:text-base" @click="logout">
-            <span class="ml-2"> Log Out </span>
-          </button>
+      <!-- 프로필 메뉴 -->
+      <div class="relative">
+        <ProfileIcon class="cursor-pointer" @click="showModal = !showModal" />
 
-          <button v-else class="flex w-max items-center py-2 px-3 text-sm font-medium duration-300 ease-in-out hover:text-primary lg:text-base" @click="login">
-            <span>LogIn</span>
-          </button>
-        </div>
-
-        <ProfileIcon/>
+        <transition name="fade">
+          <div
+            v-if="showModal"
+            class="absolute right-0 mt-2 w-32 bg-white rounded-lg shadow-lg py-2 z-50"
+          >
+            <button
+              v-if="authState === AuthState.AUTHENTICATED"
+              class="w-full text-left px-4 py-2 text-sm hover:bg-gray-100"
+              @click="logout"
+            >
+              로그아웃
+            </button>
+            <button
+              v-else
+              class="w-full text-left px-4 py-2 text-sm hover:bg-gray-100"
+              @click="login"
+            >
+              로그인
+            </button>
+          </div>
+        </transition>
       </div>
     </div>
   </header>
 
+  <!--
+    <header class="py-4 z-9999 sticky top-0 left-0 bg-green-1 z-[25]">
+      <div class="px-6 py-0.5 flex justify-between items-center">
+        <p class="h-[25px] font-semibold text-base">TCI</p>
+
+        <div class="relative" @click="showModal = !showModal">
+          <div v-if="showModal" class="absolute top-10 right-0 bg-white rounded-[8px] shadow-[0px_4px_10px_0px_#3CB5B20D]">
+            <button v-if="authState == AuthState.AUTHENTICATED" class="flex w-max items-center py-2 px-3 text-sm font-medium duration-300 ease-in-out hover:text-primary lg:text-base" @click="logout">
+              <span class="ml-2"> Log Out </span>
+            </button>
+
+            <button v-else class="flex w-max items-center py-2 px-3 text-sm font-medium duration-300 ease-in-out hover:text-primary lg:text-base" @click="login">
+              <span>LogIn</span>
+            </button>
+          </div>
+
+          <ProfileIcon/>
+        </div>
+      </div>
+    </header>
+    -->
+
   <div class="bg-green-1 px-6 min-h-[calc(100vh-3.75rem)]">
-    <div class="flex items-end justify-between pl-[13px] pr-[19px] py-[28px]">
-      <i18n-t
-        keypath="home.mainTitle"
-        tag="p"
-        class="font-semibold text-[1.31rem] leading-normal text-black-10 w-[180px] space"
-      >
-        <template #expert>
-          <span class="text-main">{{ $t('home.expert') }}</span>
-        </template>
-      </i18n-t>
-      <div class="relative w-[93px]">
+    <div class="pt-3 space-y-1 text-black-11">
+      <p class="text-[1.2rem] font-semibold">센트디아 ScentDIAH</p>
+      <p class="text-base font-medium">소화관 마이크로바이옴 균형을 위한</p>
+      <p class="text-base font-medium">헬스데이터 큐레이션</p>
+      <p class="text-base text-gray-500">Curated HealthDATA</p>
+    </div>
+
+    <div class="flex items-center justify-between gap-4 py-8">
+      <!-- 텍스트 설명 영역 -->
+      <div class="w-[60%] text-left space-y-2">
+        <p class="text-[1.25rem] font-bold text-black-11 leading-snug">
+          치아 CheA
+        </p>
+        <p class="text-[1.125rem] font-medium text-black-10 leading-snug">
+          치과에서 AI 구강검진하기
+        </p>
+        <p class="text-sm text-black-08 font-normal leading-relaxed break-keep">
+          치과, 검진센터, 보건소 등에서<br />
+          치과전문가와 함께 진행해주세요.
+        </p>
+      </div>
+
+      <!-- 이미지 영역 -->
+      <div class="relative w-[90px] h-[90px] shrink-0">
         <div
-          class="absolute -top-[20px] -left-[20px] size-[90px] rounded-full bg-gradient-to-r from-[#E4F6F3] via-[#B9E1DB] to-[#ECECD7] blur-2xl"
+          class="absolute -top-[16px] -left-[16px] w-[90px] h-[90px] rounded-full bg-gradient-to-r from-[#E4F6F3] via-[#B9E1DB] to-[#ECECD7] blur-2xl"
         ></div>
-        <img src="@/assets/images/main/main-image1.png" alt="homeicon" class="relative w-full h-auto" />
+        <img
+          src="@/assets/images/main/main-image1.png"
+          alt="homeicon"
+          class="relative w-full h-auto z-10"
+        />
       </div>
     </div>
+
 
     <div class="relative grid grid-cols-2 gap-4">
       <div
@@ -96,76 +151,48 @@ function moveTo(path: string) {
         <div
           class="bg-white rounded-[1rem] shadow-[0px_4px_10px_0px_#3CB5B20D] px-[17px] pt-[26px] pb-[20px] h-full text-balance whitespace-pre-line"
         >
-          <span class="font-semibold text-[0.9375rem] text-black-11">{{
-            $t('home.goToApply')
-          }}</span>
-          <div class="flex justify-end mt-6">
-            <img
-              src="@/assets/images/main/main-image2.png"
-              alt="applyicon"
-              class="w-[50px] h-auto"
-            />
+          <div class="font-semibold text-[0.9375rem] text-black-11">
+            <p class="flex">
+              <img
+                src="@/assets/images/main/main-image2.png"
+                alt="applyicon"
+                class="w-[20px] h-auto"
+              />
+              디지털 TCI
+            </p>
+            <p>전문가에게 신청하기</p>
           </div>
+          <p class="text-xs text-black-08 leading-normal mt-1 break-keep">치과, 검진센터, 보건소 등에서 치과전문가와 함께 AI 구강검진을 진행 해보세요.</p>
         </div>
       </button>
       <button @click="moveTo(ROUTERS.APPLY_HISTORY)" class="relative text-left">
         <div
           class="bg-white rounded-[1rem] shadow-[0px_4px_10px_0px_#3CB5B20D] px-[17px] pt-[26px] pb-[20px] h-full whitespace-pre-line"
         >
-          <span class="font-semibold text-[0.9375rem] text-black-11">{{
-            $t('home.checkHistory')
-          }}</span>
-          <div class="flex justify-end mt-6">
-            <img src="@/assets/images/main/main-image3.png" alt="history" class="w-[50px] h-auto" />
+          <div class="font-semibold text-[0.9375rem] text-black-11">
+            <p class="flex">
+              <img src="@/assets/images/main/main-image3.png" alt="history" class="w-[20px] h-auto" />
+              디지털 TCI
+            </p>
+            <p>기록 조회하기</p>
           </div>
+
         </div>
       </button>
       <button @click="moveTo(ROUTERS.SELF_CHECK)" class="relative text-left">
         <div
           class="bg-white rounded-[1rem] shadow-[0px_4px_10px_0px_#3CB5B20D] px-[17px] pt-[26px] pb-[20px] h-full whitespace-pre-line"
         >
-          <span class="font-semibold text-[0.9375rem] text-black-11">{{
-              $t('home.checkAi')
-            }}</span>
-          <div class="flex justify-end mt-6">
-            <img src="@/assets/images/main/main-image5.png" alt="ai" class="w-[50px] h-auto" />
-          </div>
-        </div>
-      </button>
-    </div>
-
-    <div class="py-6 mt4 flex flex-col gap-4">
-      <div class="flex items-center gap-2">
-        <AlarmIcon />
-        <span class="text-black-08 font-semibold text-[0.9375rem] leading-normal">{{
-          $t('home.whatNew')
-        }}</span>
-      </div>
-      <div class="flex flex-col gap-2" v-if="notificationList.length > 0">
-        <RouterLink :to="notification.link" v-for="notification in notificationList">
-          <div
-            class="py-[19px] px-4 flex flex-col gap-2 rounded-[16px] bg-white shadow-[0px_4px_10px_0px_#3CB5B20D]"
-          >
-            <div class="flex items-center gap-2">
-              <div
-                class="py-1 px-2 bg-green-0 rounded text-[0.625rem] leading-normal text-main"
-                v-if="notification.isNew"
-              >
-                NEW
-              </div>
-              <span class="text-[0.625rem] leading-normal text-black-06">{{
-                notification.createdAt.substring(0, 10)
-              }}</span>
-            </div>
-            <p class="font-semibold text-sm leading-normal text-black-09">
-              {{ notification.message }}
+          <div class="font-semibold text-[0.9375rem] text-black-11">
+            <p class="flex">
+              <img src="@/assets/images/main/main-image5.png" alt="history" class="w-[20px] h-auto" />
+              디지털 TCI
             </p>
           </div>
-        </RouterLink>
-      </div>
-      <p v-else class="text-green-03 font-semibold text-sm leading-normal">
-        {{ $t('home.noNews') }}
-      </p>
+
+          <p class="text-xs text-black-08 leading-normal mt-1 break-keep">내 혀에 세균이 얼마나 있을까? AI에게 물어보세요!</p>
+        </div>
+      </button>
     </div>
   </div>
 

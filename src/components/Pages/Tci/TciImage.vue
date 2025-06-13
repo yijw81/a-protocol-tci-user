@@ -2,8 +2,7 @@
   <div class="bg-black-04 rounded size-[200px] mx-auto overflow-hidden relative">
     <my-show-photo2
       v-if="tciPicture && isAi"
-      :url="getPictureUrl"
-      :polygon="tciPicture?.aiResult?.splition"
+      :url="getAiPictureUrl"
     />
     <my-show-photo-advanced
       v-else-if="tciPicture"
@@ -67,6 +66,21 @@ onMounted(() => {
 const getPictureUrl = computed(() => {
   if (props.tciPicture) {
     return `https://assets.a-protocol.com/${props.tciPicture.pictureUrl}`
+  }
+  return ''
+})
+
+const getAiPictureUrl = computed(() => {
+  if (props.tciPicture) {
+    const filename = props.tciPicture.pictureUrl
+    const filekeys = filename.split('/')
+    const key = filekeys.pop()?.split('.')[0]
+    let aiMergedUrl = props.tciPicture.pictureUrl
+    if (key) {
+      aiMergedUrl = `tci/${filekeys[1]}/ai-merged/${key}.png`
+    }
+
+    return `https://assets.a-protocol.com/${aiMergedUrl}`
   }
   return ''
 })

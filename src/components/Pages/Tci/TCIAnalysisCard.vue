@@ -175,12 +175,7 @@ const router = useRouter()
                     @click="checkAi()">
               {{ $t('tci.detail.btn.ai') }}
             </button>
-            <button class="btn py-[5px] px-2 text-xs btn-sceondary" @click="openCropper = true" v-if="scoreType === 'expert'">CROP</button>
           </div>
-          <button class="btn bg-white flex items-center gap-1.5 py-[5px] px-2 text-black-08 border-none hover:bg-white shadow-none text-xs leading-normal"
-                  v-if="scoreType !== 'ai'">
-            {{ $t('tci.detail.btn.reset') }} <ResetIcon />
-          </button>
         </div>
 
         <div class="flex flex-col gap-2 py-[5.5px]">

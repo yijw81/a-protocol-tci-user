@@ -1,23 +1,23 @@
 <template>
   <div
-    v-if="boundingBox && imageWidth > 0 && imageHeight > 0"
     class="relative w-full aspect-square overflow-hidden flex items-center justify-center bg-gray-200 rounded-lg"
   >
-    <svg
-      class="w-full h-full"
-      :viewBox="`${boundingBox.x} ${boundingBox.y} ${boundingBox.width} ${boundingBox.height}`"
-      preserveAspectRatio="xMidYMid meet"
-    >
-      <!-- 이미지 전체 but only showing bounding box view -->
-      <image
-        :href="url"
-        x="0"
-        y="0"
-        :width="imageWidth"
-        :height="imageHeight"
-        preserveAspectRatio="xMidYMid meet"
-      />
-    </svg>
+    <img :src="url" class="h-full" style="object-position: left top" alt="">
+<!--    <svg-->
+<!--      class="w-full h-full"-->
+<!--      :viewBox="`${boundingBox.x} ${boundingBox.y} ${boundingBox.width} ${boundingBox.height}`"-->
+<!--      preserveAspectRatio="xMidYMid meet"-->
+<!--    >-->
+<!--      &lt;!&ndash; 이미지 전체 but only showing bounding box view &ndash;&gt;-->
+<!--      <image-->
+<!--        :href="url"-->
+<!--        x="0"-->
+<!--        y="0"-->
+<!--        :width="imageWidth"-->
+<!--        :height="imageHeight"-->
+<!--        preserveAspectRatio="xMidYMid meet"-->
+<!--      />-->
+<!--    </svg>-->
   </div>
 </template>
 
