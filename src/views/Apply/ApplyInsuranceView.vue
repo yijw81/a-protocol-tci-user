@@ -33,7 +33,7 @@ onMounted(async () => {
 
 <template>
   <MobileLayout
-    :title="currentStep === 0 ? $t('step00.title') : $t('step1.title')"
+    :title="$t('common.title')"
     :show-back-button="currentStep < 1"
     :show-header="currentStep < 7"
     :key="currentStep"

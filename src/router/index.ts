@@ -31,6 +31,7 @@ const routes = [
     name: 'findid',
     component: FindIdView,
     meta: {
+      title: '센트디아 | Sentdiah'
     }
   },
   {
@@ -38,6 +39,7 @@ const routes = [
     name: 'resetPassword',
     component: ResetPasswordView,
     meta: {
+      title: '센트디아 | Sentdiah'
     }
   },
   {
@@ -45,6 +47,7 @@ const routes = [
     name: 'findPassword',
     component: FindPasswordView,
     meta: {
+      title: '센트디아 | Sentdiah'
     }
   },
   {
@@ -52,6 +55,7 @@ const routes = [
     name: 'signup_form',
     component: SignUpView,
     meta: {
+      title: '센트디아 | Sentdiah'
     }
   },
   {
@@ -59,6 +63,7 @@ const routes = [
     name: 'signup',
     component: SignUpStepView,
     meta: {
+      title: '센트디아 | Sentdiah'
     }
   },
   {
@@ -66,6 +71,7 @@ const routes = [
     name: 'welcome',
     component: WelcomeView,
     meta: {
+      title: '센트디아 | Sentdiah'
     }
   },
   {
@@ -88,6 +94,7 @@ const routes = [
     name: 'auth-success',
     component: AuthSuccessView,
     meta: {
+      title: '센트디아 | Sentdiah'
     }
   },
   {
@@ -95,6 +102,7 @@ const routes = [
     name: 'auth-fail',
     component: AuthFailView,
     meta: {
+      title: '센트디아 | Sentdiah'
     }
   },
 
@@ -112,6 +120,7 @@ const routes = [
         name: 'signin',
         component: SignInView,
         meta: {
+          title: '센트디아 | Sentdiah'
         }
       },
       {
@@ -119,6 +128,7 @@ const routes = [
         name: 'terms',
         component: TermsView,
         meta: {
+          title: '센트디아 | Sentdiah'
         }
       },
       {
@@ -126,6 +136,7 @@ const routes = [
         name: 'privacy',
         component: PrivacyView,
         meta: {
+          title: '센트디아 | Sentdiah'
         }
       },
       {
@@ -133,6 +144,7 @@ const routes = [
         name: 'home',
         component: HomeView,
         meta: {
+          title: '센트디아 | Sentdiah'
         }
       },
       {
@@ -140,6 +152,7 @@ const routes = [
         name: 'apply-tci',
         component: ApplyTciView,
         meta: {
+          title: '센트디아 | Sentdiah'
         }
       },
       {
@@ -147,6 +160,7 @@ const routes = [
         name: 'tci-detail',
         component: TciDetailView,
         meta: {
+          title: '센트디아 | Sentdiah'
         }
       },
       {
@@ -154,6 +168,7 @@ const routes = [
         name: 'apply-history',
         component: ApplyHistoryView,
         meta: {
+          title: '센트디아 | Sentdiah'
         }
       },
       {
@@ -161,6 +176,7 @@ const routes = [
         name: 'apply-detail',
         component: ApplyHistoryDetailView,
         meta: {
+          title: '센트디아 | Sentdiah'
         }
       },
       {
@@ -168,6 +184,7 @@ const routes = [
         name: 'invite-institution',
         component: InviteView,
         meta: {
+          title: '센트디아 | Sentdiah'
         }
       },
       {
@@ -175,6 +192,7 @@ const routes = [
         name: 'self-check',
         component: SelfCheckView,
         meta: {
+          title: '센트디아 | Sentdiah'
         }
       },
     ]

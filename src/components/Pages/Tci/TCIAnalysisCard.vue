@@ -168,16 +168,6 @@ const router = useRouter()
           :key="reload"
         />
 
-        <div class="flex items-center justify-between mt-4 h-[31px]">
-          <div class="flex gap-x-2">
-            <button class="btn py-[5px] px-2 text-xs"
-                    :class="{'btn-primary': scoreType === 'ai', 'btn-secondary': scoreType === 'expert'}"
-                    @click="checkAi()">
-              {{ $t('tci.detail.btn.ai') }}
-            </button>
-          </div>
-        </div>
-
         <div class="flex flex-col gap-2 py-[5.5px]">
           <div class="flex items-center justify-between">
             <div class="flex gap-2 items-center">
@@ -217,9 +207,9 @@ const router = useRouter()
     <div class="mt-6 px-10">
       <div class="flex justify-center gap-4">
         <button class="btn btn-outline flex-1" type="button" @click="() => router.push(ROUTERS.HOME)">
-          홈으로 이동
+          홈으로 바로가기
         </button>
-        <button class="btn btn-primary flex-1" type="button" @click="() => router.push(ROUTERS.APPLY_TCI)">
+        <button class="btn btn-primary flex-1" disabled type="button">
           TCI 분석 요청하기
         </button>
       </div>

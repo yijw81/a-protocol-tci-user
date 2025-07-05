@@ -1,5 +1,5 @@
 <template>
-  <MobileLayout :title="$t('selfCheck.title')">
+  <MobileLayout :title="$t('common.title')">
     <TCIAnalysisCard type="before" />
   </MobileLayout>
 </template>

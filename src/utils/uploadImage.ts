@@ -65,7 +65,7 @@ async function rotateResizeAndCompress(file: File): Promise<Blob> {
         const originalWidth = img.width
         const originalHeight = img.height
 
-        const scale = Math.min(maxSize / originalWidth, maxSize / originalHeight, 1)
+        const scale = 1 // Math.min(maxSize / originalWidth, maxSize / originalHeight, 1)
         const scaledWidth = originalWidth * scale
         const scaledHeight = originalHeight * scale
 

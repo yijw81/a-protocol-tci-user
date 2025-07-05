@@ -12,6 +12,8 @@ import { useAuth } from '@/stores/Auth'
 import { useTci } from '@/stores/Tci/useTci'
 import type { TciClinicInterface } from '@/types/TciClinicInterface'
 import type { InstitutionInterface } from '@/types/InstitutionInterface'
+import Divider from '@/components/Divider/Divider.vue'
+import Steps from '@/components/ApplyInsuranceDetails/Steps.vue'
 
 const { getMYAllTciClinics } = useTci()
 const { tciClinics } = toRefs(useTci())
@@ -91,6 +93,9 @@ function selectRecent(institution: any) {
 <template>
   <div class="flex flex-col px-6 justify-between min-h-[calc(100vh-55px)]">
     <div>
+      <Steps :numberOfSteps="3" :currentStep="1" currentStepTitle="치과(전문가) 검색" />
+      <Divider class="my-6 h-2 bg-black-02" />
+
       <template v-if="recentClaim">
         <h3 class="text-black-11 font-semibold text-sm leading-normal">
           {{ $t('step0.recentlyApplyDental') }}

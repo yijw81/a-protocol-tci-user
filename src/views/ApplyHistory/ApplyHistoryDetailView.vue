@@ -129,7 +129,7 @@ function moveToDetail (tci: any) {
 </script>
 
 <template>
-  <MobileLayout :title="$t('applyHistory.issuesDocument')">
+  <MobileLayout :title="$t('common.title')">
     <div class="pb-[70px]">
       <div class="max-w-md mx-auto p-6 space-y-6 min-h-screen">
         <!-- 날짜/시간 + 예약중 버튼 -->
@@ -152,10 +152,10 @@ function moveToDetail (tci: any) {
 
         <!-- 기본 정보 -->
         <div class="space-y-2">
-          <div class="text-base font-[500]">기본 정보</div>
+          <div class="text-base font-[500]">고객 정보</div>
           <div class="border border-[#EDEDED] rounded-md p-4 space-y-2">
             <div class="flex justify-between">
-              <span class="text-black-07">내원 치과</span>
+              <span class="text-black-07">치과</span>
               <span>{{ selectedTciClinic?.institution?.name }}</span>
             </div>
             <div class="flex justify-between">
@@ -179,12 +179,12 @@ function moveToDetail (tci: any) {
 
         <!-- 분석 결과 -->
         <div class="space-y-2">
-          <div class="text-base font-[500]">분석 결과</div>
+          <div class="text-base font-[500]">헬스데이터 큐레이션</div>
 
           <!-- 세척 전 -->
           <div class="border border-[#EDEDED] rounded-md p-4 space-y-4">
             <div class="flex items-center justify-between">
-              <span class="font-semibold">세척 전</span>
+              <span class="font-semibold">1차</span>
               <span class="badge text-[0.625rem] font-semibold leading-normal"
                     :class="getBadgeColor(selectedTciClinic?.beforeTci)"
               >{{ getStatusText(selectedTciClinic?.beforeTci) }}</span>
@@ -193,13 +193,20 @@ function moveToDetail (tci: any) {
               <span class="text-black-07 text-sm">치과전문가</span>
               <span class="text-sm">{{ getAnalysisExpertName(selectedTciClinic?.beforeTci) }}</span>
             </div>
-            <button class="w-full bg-[#EDEDED] text-sm py-2 rounded-md border border-[#EDEDED] hover:bg-gray-700" @click="moveToDetail(selectedTciClinic?.beforeTci)">상세 보기</button>
+            <button
+              class="btn w-full mt-4"
+              :class="cn({
+              'btn-primary': selectedTciClinic?.beforeTci?.tciPicture != null,
+              'btn-outline': selectedTciClinic?.beforeTci?.tciPicture == null
+              })"
+              @click="moveToDetail(selectedTciClinic?.beforeTci)"
+            >AI 구강검진 상세보기</button>
           </div>
 
           <!-- 세척 후 -->
           <div class="border border-[#EDEDED] rounded-md p-4 space-y-4">
             <div class="flex items-center justify-between">
-              <span class="font-semibold">세척 후</span>
+              <span class="font-semibold">2차</span>
               <span class="badge text-[0.625rem] font-semibold leading-normal"
                     :class="getBadgeColor(selectedTciClinic?.afterTci)"
               >{{ getStatusText(selectedTciClinic?.afterTci) }}</span>
@@ -208,7 +215,14 @@ function moveToDetail (tci: any) {
               <span class="text-black-07 text-sm">치과전문가</span>
               <span class="text-sm">{{ getAnalysisExpertName(selectedTciClinic?.afterTci) }}</span>
             </div>
-            <button class="w-full bg-[#EDEDED] text-sm py-2 rounded-md border border-[#EDEDED] hover:bg-gray-700" @click="moveToDetail(selectedTciClinic?.afterTci)">상세 보기</button>
+            <button
+              class="btn w-full mt-4"
+              :class="cn({
+              'btn-primary': selectedTciClinic?.afterTci?.tciPicture != null,
+              'btn-outline': selectedTciClinic?.afterTci?.tciPicture == null
+              })"
+              @click="moveToDetail(selectedTciClinic?.afterTci)"
+            >AI 구강검진 상세보기</button>
           </div>
         </div>
       </div>

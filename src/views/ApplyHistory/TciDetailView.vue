@@ -36,7 +36,7 @@ dayjs.extend(utc)
 const tciState: Ref<TCIResult | null> = ref(null)
 const expertOptions: Ref<SelectOption[]> = ref([])
 const updated = ref(0)
-const scoreType = ref<'ai' | 'expert'>('ai')
+const scoreType = ref<'ai' | 'expert'>('expert')
 
 const { values, setFieldValue } = useForm({
   initialValues: {
@@ -130,7 +130,7 @@ async function saveTci() {
 </script>
 
 <template>
-  <MobileLayout :title="$t('applyHistory.issuesDocument')">
+  <MobileLayout :title="$t('common.title')">
     <div class="p-4 flex flex-col gap-4 border rounded border-black-04 w-full mx-auto h-full max-w-full">
       <div class="flex items-center justify-between h-[38px]">
         <div class="flex gap-2 items-center">
@@ -147,17 +147,6 @@ async function saveTci() {
 
       <div>
         <TciImage :tci-picture="selectedTci?.tciPicture" :is-ai="scoreType === 'ai'" />
-
-        <div class="flex items-center justify-between mt-4 h-[31px]">
-          <div class="flex gap-x-2">
-            <button class="btn py-[5px] px-2 text-xs" :class="{ 'btn-primary': scoreType === 'ai', 'btn-secondary': scoreType === 'expert' }" @click="scoreType='ai'">
-              {{ $t('tciDetail.btn.ai') }}
-            </button>
-            <button class="btn py-[5px] px-2 text-xs" :class="{ 'btn-primary': scoreType === 'expert', 'btn-secondary': scoreType === 'ai' }" @click="scoreType='expert'">
-              {{ $t('tciDetail.btn.direct') }}
-            </button>
-          </div>
-        </div>
 
         <div class="flex flex-col gap-2 py-[5.5px]">
           <div class="flex items-center justify-between">

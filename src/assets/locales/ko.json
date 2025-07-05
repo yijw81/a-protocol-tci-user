@@ -1,8 +1,8 @@
 {
   "common": {
     "welcome": "TCI에 오신 걸 환영합니다",
-    "selectPhoto": "사진 선택",
-
+    "selectPhoto": "사진 촬영",
+    "title": "전문가와 함께 AI 구강검진",
 
     "document": "치아보험서류",
     "download": "다운로드",
@@ -85,7 +85,7 @@
   "applyHistory": {
     "issuesDocument": "TCI 분석 결과",
     "checkApplicationDetails": "신청 내역 조회",
-    "inDetail": "자세히",
+    "inDetail": "AI 구강검진 결과보기",
     "billingDate": "요청날짜"
   },
 
@@ -200,15 +200,15 @@
     "analysisExpert": "분석자",
     "tongueHealthScore": "혀 건강 점수",
     "score": "점",
-    "digitalTci": "디지털 TCI",
+    "digitalTci": "헬스데이터 큐레이션",
     "digitalTciPlaceholder": "전문가 의견을 남겨주세요.",
     "btn": {
       "ai": "AI 분석",
-      "direct": "직접 분석",
+      "direct": "전문가 분석",
       "reset": "점수RESET",
       "save": "분석완료",
-      "reupload": "사진수정",
-      "upload": "사진촬영",
+      "reupload": "사진 수정",
+      "upload": "사진 촬영",
       "complete": "분석완료"
     }
   },

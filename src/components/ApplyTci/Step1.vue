@@ -74,7 +74,7 @@ function handleClickBack() {
 <template>
   <div class="flex flex-col px-6 justify-between min-h-[calc(100vh-55px)]">
     <div>
-      <Steps :numberOfSteps="3" :currentStep="2" currentStepTitle="기본 정보 입력하기" />
+      <Steps :numberOfSteps="3" :currentStep="2" currentStepTitle="고객정보입력" />
       <Divider class="my-6 h-2 bg-black-02" />
 
       <div>

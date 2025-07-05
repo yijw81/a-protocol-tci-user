@@ -113,7 +113,7 @@ function getStringFromState(state) {
 </script>
 
 <template>
-  <MobileLayout title="TCI 분석 결과">
+  <MobileLayout :title="$t('common.title')">
     <div class="text-sm">
       <section class="p-2 border-[#EDEDED] border-b">
         <div class="grid grid-cols-4 gap-x-3">
