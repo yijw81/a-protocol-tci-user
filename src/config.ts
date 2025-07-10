@@ -3,11 +3,11 @@
 // }
 
 // alpha
-export const Conf = {
- apiBaseUrl: 'https://alpha-api.scentdiah.com'
-}
+// export const Conf = {
+//  apiBaseUrl: 'https://alpha-api.scentdiah.com'
+// }
 
 // production
-//  export const Conf = {
-//    apiBaseUrl: 'https://api.scentdiah.com'
-// }
+ export const Conf = {
+   apiBaseUrl: 'https://api.scentdiah.com'
+}

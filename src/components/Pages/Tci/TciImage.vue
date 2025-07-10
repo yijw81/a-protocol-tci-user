@@ -1,17 +1,18 @@
 <template>
   <div class="bg-black-04 rounded size-[200px] mx-auto overflow-hidden relative">
-    <my-show-photo2
-      v-if="tciPicture && isAi"
-      :url="getAiPictureUrl"
-    />
-    <my-show-photo-advanced
-      v-else-if="tciPicture"
-      :url="getPictureUrl"
-      :initial-coordinates="tciPicture.coordinates"
-      :hasCrop="true"
-      @update:coordinates="coordinates=$event"
-    />
+<!--    <my-show-photo2-->
+<!--      v-if="tciPicture && isAi"-->
+<!--      :url="getAiPictureUrl"-->
+<!--    />-->
+<!--    <my-show-photo-advanced-->
+<!--      v-else-if="tciPicture"-->
+<!--      :url="getPictureUrl"-->
+<!--      :initial-coordinates="tciPicture.coordinates"-->
+<!--      :hasCrop="true"-->
+<!--      @update:coordinates="coordinates=$event"-->
+<!--    />-->
 
+    <AiPhoto :url="getPictureUrl" :segmentation="tciPicture?.aiResult?.segmentation || []" />
     <div
       class="w-full h-full absolute top-[-2px] left-[-1px] grid grid-cols-3 divide-x-2 divide-y-2 divide-white"
     >
@@ -33,10 +34,11 @@ import type { TciPictureInterface } from '@/types/TciClinicInterface'
 import MyShowPhoto2 from '@/components/Pages/MyShowPhoto2.vue'
 import MyShowPhotoAdvanced from '@/components/Pages/MyShowPhotoAdvanced.vue'
 import type { Coordinates } from 'vue-advanced-cropper'
+import AiPhoto from '@/components/Pages/AiPhoto.vue'
 
 const props = defineProps<{
   isAi?: boolean;
-  tciPicture: TciPictureInterface | null;
+  tciPicture?: TciPictureInterface | null;
 }>();
 
 const getPoint = ((point: number) => {
