@@ -61,7 +61,6 @@ async function rotateResizeAndCompress(file: File): Promise<Blob> {
     reader.onload = (e) => {
       const img = new Image()
       img.onload = async () => {
-        const maxSize = 1024
         const originalWidth = img.width
         const originalHeight = img.height
 
@@ -83,19 +82,13 @@ async function rotateResizeAndCompress(file: File): Promise<Blob> {
         ctx.restore()
 
         // ✅ 압축 반복
-        let quality = 0.8
+        const quality = 1
         let blob: Blob | null = null
-        while (quality >= 0.5) {
-          const dataURL = canvas.toDataURL('image/jpeg', quality)
-          blob = await fetch(dataURL).then(res => res.blob())
-          if (blob.size <= 2 * 1024 * 1024) break
-          quality -= 0.1
-        }
+        const dataURL = canvas.toDataURL('image/jpeg', quality)
+        blob = await fetch(dataURL).then(res => res.blob())
 
-        if (blob && blob.size <= 2 * 1024 * 1024) {
+        if (blob) {
           resolve(blob)
-        } else {
-          reject(new Error('2MB 이하로 압축 실패'))
         }
       }
 
