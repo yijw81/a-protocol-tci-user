@@ -31,6 +31,8 @@ export interface TciInterface {
   analysisExpert?: ExpertInterface;
   tciPictureId: number;
   tciPicture?: TciPictureInterface;
+  displayType: number; // 0 - 전문가, 1 - AI 판독
+  analysisAt?: Date; // 분석 완료 시간
   status: number;
   comment: string;
   updatedAt: Date;

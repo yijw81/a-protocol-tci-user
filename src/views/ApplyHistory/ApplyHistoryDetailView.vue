@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { cn } from '@/utils'
 import Divider from '@/components/Divider/Divider.vue'
-import { computed, onMounted, toRefs, watch } from 'vue'
+import { computed, onMounted, ref, toRefs, watch } from 'vue'
 import { useAuth } from '@/stores/Auth'
 import { useTci } from '@/stores/Tci/useTci'
 
@@ -36,7 +36,11 @@ function getStringFromState(state: any) {
 }
 
 const route = useRoute()
+const cnt = ref(0)
 watch(selectedTciClinic, (newVal) => {
+  if (newVal) {
+    cnt.value++
+  }
 })
 
 const getGender = computed(() => {
@@ -61,6 +65,7 @@ function getStatus (tci: any) {
     return -1
   } else {
     const score = getScore(tci)
+    console.log("tci score:", tci.id, score)
     if (score == -1) {
       return -1
     } else if (score < 30) {
@@ -109,10 +114,14 @@ function getScore (tci: any) {
 
 function calculateTciScore (tci: any) {
   let scores: any[] = []
-  if (tci.status == 1 && tci.tciPicture?.aiResult) {
-    scores = tci.tciPicture.aiResult.scores
-  } else if (tci.status == 2) {
-    scores = tci.tciPicture.score.scores
+  if (tci.displayType == 0) {
+    if (tci.tciPicture?.score?.scores) {
+      scores = [...tci.tciPicture.score.scores]
+    }
+  } else if (tci.displayType == 1) {
+    if (tci.tciPicture?.aiResult?.scores) {
+      scores = [...tci.tciPicture.aiResult.scores]
+    }
   }
 
   return Math.round((scores.reduce((a, b) => a + b, 0) / 18) * 100);
@@ -182,7 +191,7 @@ function moveToDetail (tci: any) {
           <div class="text-base font-[500]">헬스데이터 큐레이션</div>
 
           <!-- 세척 전 -->
-          <div class="border border-[#EDEDED] rounded-md p-4 space-y-4">
+          <div class="border border-[#EDEDED] rounded-md p-4 space-y-4" :key="cnt">
             <div class="flex items-center justify-between">
               <span class="font-semibold">1차</span>
               <span class="badge text-[0.625rem] font-semibold leading-normal"
@@ -204,7 +213,7 @@ function moveToDetail (tci: any) {
           </div>
 
           <!-- 세척 후 -->
-          <div class="border border-[#EDEDED] rounded-md p-4 space-y-4">
+          <div class="border border-[#EDEDED] rounded-md p-4 space-y-4" :key="cnt">
             <div class="flex items-center justify-between">
               <span class="font-semibold">2차</span>
               <span class="badge text-[0.625rem] font-semibold leading-normal"

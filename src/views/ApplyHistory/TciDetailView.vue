@@ -54,12 +54,14 @@ onMounted(async () => {
   await getSelectedTci(tciClinicId, tciId)
 })
 
+const cnt = ref(0)
 watch(selectedTci, (newVal) => {
   if (newVal) {
     setFieldValue('shootingExpertId', newVal.shootingExpertId)
     setFieldValue('analysisExpertId', newVal.analysisExpertId)
     setFieldValue('expertScores', newVal.tciPicture?.score?.scores || [0, 0, 0, 0, 0, 0, 0, 0, 0])
     setFieldValue('comment', newVal.comment || '')
+    cnt.value++
   }
 })
 
@@ -78,9 +80,12 @@ const analysisAt = computed(() => {
 })
 
 const calculateTciScore = computed(() => {
-  let scores = scoreType.value === 'ai'
-    ? selectedTci.value?.tciPicture?.aiResult?.scores
-    : values.expertScores
+  let scores: number[]|null = null
+  if (selectedTci.value?.displayType == 0) {
+    scores = values.expertScores
+  } else if (selectedTci.value?.displayType == 1) {
+    scores = selectedTci.value?.tciPicture?.aiResult?.scores ?? null
+  }
 
   if (!scores) return -1
 
@@ -146,7 +151,7 @@ async function saveTci() {
       </div>
 
       <div>
-        <TciImage :tci-picture="selectedTci?.tciPicture" :is-ai="scoreType === 'ai'" />
+        <TciImage :tci-picture="selectedTci?.tciPicture" :is-ai="selectedTci?.displayType == 1" :key="cnt" />
 
         <div class="flex flex-col gap-2 py-[5.5px]">
           <div class="flex items-center justify-between">
@@ -155,7 +160,7 @@ async function saveTci() {
               <span :class="cn('badge', {
               'badge-success': tciState === TCIResult.GOOD,
               'badge-warning': tciState === TCIResult.CAUTION,
-              'badge-danger': tciState === TCIResult.WARNING
+              'badge-error': tciState === TCIResult.WARNING
             })">
               {{ getState }}
             </span>
@@ -164,7 +169,7 @@ async function saveTci() {
               <div :class="cn('py-2 px-3 font-semibold text-sm leading-normal badge badge-secondary rounded-none', {
               'badge-success': tciState === TCIResult.GOOD,
               'badge-warning': tciState === TCIResult.CAUTION,
-              'badge-danger': tciState === TCIResult.WARNING
+              'badge-error': tciState === TCIResult.WARNING
             })">
                 {{ calculateTciScore !== -1 ? calculateTciScore : '-' }}
               </div>

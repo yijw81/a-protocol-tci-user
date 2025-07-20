@@ -1,12 +1,7 @@
 <template>
   <div class="bg-black-04 rounded size-[200px] mx-auto overflow-hidden relative">
-    <my-show-photo2
-      v-if="tciPicture && isAi"
-      :url="getPictureUrl"
-      :polygon="tciPicture?.aiResult?.splition"
-    />
     <my-show-photo-advanced
-      v-else-if="tciPicture"
+      v-if="tciPicture"
       :url="getPictureUrl"
       :initial-coordinates="tciPicture.coordinates"
       :hasCrop="false"

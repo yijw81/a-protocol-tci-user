@@ -191,7 +191,7 @@
       "ready": "촬영전",
       "normal": "양호",
       "warning": "주의",
-      "danger": "위험"
+      "danger": "경고"
     },
     "tciNumber": "TCI 번호",
     "shootingAt": "촬영일",
