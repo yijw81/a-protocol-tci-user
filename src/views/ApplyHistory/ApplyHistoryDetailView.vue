@@ -65,7 +65,6 @@ function getStatus (tci: any) {
     return -1
   } else {
     const score = getScore(tci)
-    console.log("tci score:", tci.id, score)
     if (score == -1) {
       return -1
     } else if (score < 30) {

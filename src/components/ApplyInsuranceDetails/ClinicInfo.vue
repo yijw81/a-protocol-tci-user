@@ -7,6 +7,7 @@ interface Props {
   address?: string
   imageUrl?: string
   selectedId?: null | number
+  phoneNumber?: null | number
 }
 
 const props = defineProps<Props>()
@@ -24,6 +25,7 @@ const props = defineProps<Props>()
             <span class="text-black-11 text-xs leading-normal">{{ props.doctorName }}</span>
           </div>
         </div>
+        <p class="text-black-07 text-xs leading-normal">{{ props.phoneNumber }}</p>
         <p class="text-black-07 text-xs leading-normal">{{ props.address }}</p>
       </div>
     </div>

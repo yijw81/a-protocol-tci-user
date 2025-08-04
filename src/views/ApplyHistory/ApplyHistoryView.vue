@@ -95,7 +95,6 @@ function moveToDetail(clinic) {
 }
 
 watch(tciClinics, (newVal) => {
-  console.log(newVal)
 })
 
 function getStringFromState(state) {

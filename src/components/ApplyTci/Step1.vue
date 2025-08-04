@@ -84,6 +84,7 @@ function handleClickBack() {
             <ClinicInfo
               :id="tciClaim?.institution?.id"
               :clinicName="tciClaim?.institution?.name"
+              :phoneNumber="tciClaim?.institution?.phoneNumber"
               :doctorName="tciClaim?.institution?.representativeName"
               :address="tciClaim?.institution?.address"
               :selectedId="tciClaim?.institution?.id"
@@ -101,7 +102,7 @@ function handleClickBack() {
 
           <TextField
             label="생년월일"
-            type="date"
+            placeholder="생년월일을 입력해주세요. (예: 1990-01-01)"
             class="mt-6"
             v-model="patientInfo.birth"
           />

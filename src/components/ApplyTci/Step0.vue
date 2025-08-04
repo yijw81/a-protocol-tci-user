@@ -93,7 +93,7 @@ function selectRecent(institution: any) {
 <template>
   <div class="flex flex-col px-6 justify-between min-h-[calc(100vh-55px)]">
     <div>
-      <Steps :numberOfSteps="3" :currentStep="1" currentStepTitle="치과(전문가) 검색" />
+      <Steps :numberOfSteps="3" :currentStep="1" currentStepTitle="기관(전문가) 검색" />
       <Divider class="my-6 h-2 bg-black-02" />
 
       <template v-if="recentClaim">
@@ -106,6 +106,7 @@ function selectRecent(institution: any) {
             :clinicName="recentClaim.institution?.name"
             :doctorName="recentClaim.institution?.representativeName"
             :address="recentClaim.institution?.address"
+            :phoneNumber="recentClaim.institution?.phoneNumber"
             :selectedId="selectedInstitution?.id"
             @click="selectRecent(recentClaim.institution)"
           />
@@ -128,6 +129,7 @@ function selectRecent(institution: any) {
           :clinicName="institution.name"
           :doctorName="institution.representativeName"
           :address="institution.address"
+          :phoneNumber="institution.phoneNumber"
           :selectedId="selectedInstitution?.id"
           @click="selectedInstitution = institution"
         />
@@ -143,7 +145,9 @@ function selectRecent(institution: any) {
       <button class="btn btn-outline flex-1" type="button" @click="handleBackToHome">
         <HomeIcon />{{ $t('common.backToHome') }}
       </button>
-      <button class="btn btn-primary flex-1" type="button" @click="handleClickNext">
+      <button class="btn btn-primary flex-1" type="button" @click="handleClickNext"
+              :disabled="selectedInstitution==null"
+      >
         {{ $t('common.next2') }}
       </button>
     </div>

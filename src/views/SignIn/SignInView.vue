@@ -8,8 +8,9 @@ import { useRoute, useRouter } from 'vue-router'
 import { Conf } from '@/config'
 
 import { useAuth } from '@/stores/Auth/useAuth'
-import { ref, onMounted } from 'vue'
-const { login, user } = useAuth()
+import { ref, onMounted, toRefs } from 'vue'
+const { login, fetchUser } = useAuth()
+const { user } = toRefs(useAuth())
 
 const { handleSubmit } = useForm({
   validationSchema: loginValidationSchema,
@@ -19,7 +20,18 @@ const { handleSubmit } = useForm({
   }
 })
 
-const { loginUser } = useAuthenticateUser()
+onMounted(async () => {
+  let _user = user.value
+  console.log("_user:", _user)
+  if (_user == null) {
+    _user = await fetchUser();
+  }
+
+  if (_user) {
+    router.push(getReturnUrl())
+  }
+})
+
 const router = useRouter()
 const route = useRoute()
 

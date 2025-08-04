@@ -1,6 +1,6 @@
-export const Conf = {
-  apiBaseUrl: 'http://localhost:3000'
-}
+// export const Conf = {
+//   apiBaseUrl: 'http://localhost:3000'
+// }
 
 // alpha
 // export const Conf = {
@@ -8,6 +8,6 @@ export const Conf = {
 // }
 
 // production
-//  export const Conf = {
-//    apiBaseUrl: 'https://api.scentdiah.com'
-// }
+export const Conf = {
+   apiBaseUrl: 'https://api.scentdiah.com'
+}

@@ -1,6 +1,7 @@
 import { S3Client } from '@aws-sdk/client-s3'
 import { Upload } from '@aws-sdk/lib-storage'
 import ExifReader from 'exifreader';
+import { uploadBlobToS3 } from '@/utils/uploadToS3'
 
 const env = process.env.NODE_ENV || 'development'
 
@@ -101,8 +102,9 @@ async function rotateResizeAndCompress(file: File): Promise<Blob> {
   })
 }
 
+export async function uploadImage(file: File | undefined, process: string, storage: string) {
+  if (!file) return null;
 
-export async function uploadImage(file: File, process: string, storage: string) {
   if (storage === 's3') {
     return await uploadToS3(file, process);
   }
@@ -110,39 +112,23 @@ export async function uploadImage(file: File, process: string, storage: string) 
   return null;
 }
 
-export async function uploadToS3(file: File, process: string) {
-  if (!file) return
+async function uploadToS3 (file: File, process: string) {
+  if (!file) {
+    return
+  }
+  const randomStr: string = Math.random().toString(36).substring(2, 12);
+  const ext: string | undefined = file.name.split('.').pop();
+  const newFilename: string = `${randomStr}.${ext}`;
+  const key: string = `${process}/${env}/${newFilename}`;
 
-  const randomStr = Math.random().toString(36).substring(2, 12)
-  const ext = file.name.split('.').pop()
-  const newFilename = `${randomStr}.${ext}`
-  const myBucket = 'a-protocol-assets'
-  const key = `${process}/${env}/${newFilename}`
-  const contentType = file.type || 'application/octet-stream'
+  const contentType = file.type || 'application/octet-stream';
 
   try {
     const cleanBlob = await rotateResizeAndCompress(file)
-
-    const uploadParams = {
-      Bucket: myBucket,
-      Key: key,
-      Body: cleanBlob,
-      ContentType: contentType,
-    }
-
-    const upload = new Upload({
-      client: s3,
-      params: uploadParams,
-    })
-
-    upload.on('httpUploadProgress', (progress) => {
-      // 진행률 처리
-    })
-
-    await upload.done()
-    return key
-  } catch (err) {
-    console.error('S3 업로드 중 오류 발생:', err)
-    throw err
+    await uploadBlobToS3(cleanBlob, key, contentType);
+  } catch (error) {
+    console.error('Error uploading file:', error);
   }
+
+  return key;
 }

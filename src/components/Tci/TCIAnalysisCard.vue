@@ -9,19 +9,12 @@ import TciImage from '@/components/Pages/Tci/TciImage.vue'
 import { computed, onMounted, ref, toRefs, watch, type Ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { cn } from '@/lib/utils'
-import { useExpertInstitution } from '@/stores/Institution/useExpertInstitution'
 import { uploadImage } from '@/utils/uploadImage'
 import { eventStore } from '@/stores/Event/eventStore'
 import { useTci } from '@/stores/Tci/useTci'
 import { useForm } from 'vee-validate'
-import { useAuth } from '@/stores/Auth/useAuth'
 
-const { fetchExpertInstitutions } = useExpertInstitution()
-const {expertInstitutions} = toRefs(useExpertInstitution())
-const {openCropper} = toRefs(eventStore())
 const {updateTciPicture, updateTciAttributes} = useTci()
-const {expert} = toRefs(useAuth())
-const {fetchExpert} = useAuth()
 
 const { t } = useI18n()
 const props = defineProps(['tci', 'tciClinicId'])
@@ -38,22 +31,11 @@ enum TCIResult {
 }
 
 onMounted(async () => {
-  await fetchExpertInstitutions()
-  if (expert.value == null) {
-    await fetchExpert()
-  }
 })
 
 const tciState: Ref<TCIResult | null> = ref(null)
 const updated = ref(0)
 const expertOptions: Ref<SelectOption[]> = ref([])
-watch(expertInstitutions, (newValue) => {
-  expertOptions.value = newValue.map((item) => ({
-    label: item.expert.name,
-    value: item.expert.id
-  }))
-  updated.value++
-})
 
 const scoreType: Ref<'ai', 'expert'> = ref('ai')
 async function handleFileUpload(e: Event) {
@@ -65,10 +47,10 @@ async function handleFileUpload(e: Event) {
 
 const calculateTciScore = computed(() => {
   let scores: any = null
-  if (scoreType.value === 'ai' && props.tci.tciPicture?.aiResult) {
-    scores = props.tci.tciPicture.aiResult.scores
+  if (scoreType.value === 'ai' as string && props.tci.tciPicture?.aiResult) {
+      scores = props.tci.tciPicture.aiResult.scores
   } else {
-    scores = values.expertScores
+      scores = values.expertScores
   }
 
   if (scores == null) {
@@ -87,12 +69,12 @@ const shootingAt = computed(() => {
 
 const analysisAt = computed(() => {
   if (props.tci.tciPicture) {
-    if (scoreType.value === 'ai' && props.tci.tciPicture.aiResult) {
-      return dayjs.utc(props.tci.tciPicture.aiResult.createdAt.toString()).local().format('YYYY-MM-DD');
+    if (scoreType.value === 'ai' as string && props.tci.tciPicture.aiResult) {
+        return dayjs.utc(props.tci.tciPicture.aiResult.createdAt.toString()).local().format('YYYY-MM-DD');
     } else {
-      if (props.tci.status !== 2) return ''
+        if (props.tci.status !== 2) return ''
 
-      return dayjs.utc(props.tci.tciPicture.score.createdAt.toString()).local().format('YYYY-MM-DD');
+        return dayjs.utc(props.tci.tciPicture.score.createdAt.toString()).local().format('YYYY-MM-DD');
     }
   }
 
@@ -158,12 +140,11 @@ async function saveTci() {
     comment: values.comment
   }
 
-  if (scoreType.value === 'expert') {
-    data['scores'] = values.expertScores
-    data['coordinates'] = values.coordinates
+  if (scoreType.value === 'expert' as string) {
+      data['scores'] = values.expertScores
+      data['coordinates'] = values.coordinates
   }
 
-  console.log(data)
   await updateTciAttributes(props.tciClinicId, props.tci.id, data)
 }
 
@@ -211,8 +192,6 @@ watch(expert, (newValue) => {
       <tci-image
         :tci-picture="tci.tciPicture"
         :is-ai="scoreType === 'ai'"
-        @update:scores="scoreType === 'expert' ? setFieldValue('expertScores', $event) : null"
-        @update:coordinates="scoreType === 'expert' ? setFieldValue('coordinates', $event) : null"
       />
 
       <div class="flex items-center justify-between mt-4 h-[31px]">
@@ -221,7 +200,6 @@ watch(expert, (newValue) => {
             class="btn py-[5px] px-2 text-xs"
             :class="{
               'btn-primary': scoreType === 'ai',
-              'btn-secondary': scoreType === 'expert'
             }"
             @click="checkAi()"
           >
@@ -230,14 +208,11 @@ watch(expert, (newValue) => {
           <button
             class="btn py-[5px] px-2 text-xs"
             :class="{
-              'btn-primary': scoreType === 'expert',
               'btn-secondary': scoreType === 'ai'
             }"
-            @click="scoreType='expert'"
           >
             {{ $t('tci.detail.btn.direct') }}
           </button>
-          <button class="btn py-[5px] px-2 text-xs btn-sceondary" @click="openCropper=true" v-if="scoreType=='expert'">CROP</button>
         </div>
 
         <button
@@ -345,6 +320,7 @@ watch(expert, (newValue) => {
         name="comment"
         v-model="tci.comment"
         :rows="6"
+        :disabled="true"
       />
     </div>
     <div class="flex items-center justify-end">

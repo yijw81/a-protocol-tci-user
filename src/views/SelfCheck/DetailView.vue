@@ -1,5 +1,5 @@
 <template>
-  <MobileLayout :title="$t('common.title')">
+  <MobileLayout title="AI TCI">
     <TCIAnalysisCard type="before" />
   </MobileLayout>
 </template>

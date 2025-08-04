@@ -50,6 +50,8 @@ export const useAuth = defineStore('authStore', () => {
       authState.value = AuthState.AUTHENTICATED
     }).catch(e => {
     });
+
+    return user.value
   }
 
   return {

@@ -72,11 +72,16 @@ const shootingAt = computed(() => {
 
 const analysisAt = computed(() => {
   if (!selectedTci.value?.tciPicture) return '-'
-  if (scoreType.value === 'ai' && selectedTci.value?.tciPicture.aiResult) {
-    return dayjs.utc(selectedTci.value.tciPicture.aiResult.createdAt.toString()).local().format('YYYY-MM-DD')
+
+  const pic = selectedTci.value.tciPicture
+  const date = selectedTci.value?.analysisAt || pic.score?.createdAt
+
+  let d = '-'
+  if (date) {
+    d = dayjs.utc(date.toString()).local().format('YYYY.MM.DD')
   }
-  if (selectedTci.value.status !== 2) return ''
-  return dayjs.utc(selectedTci.value.tciPicture.score.createdAt.toString()).local().format('YYYY-MM-DD')
+
+  return d
 })
 
 const calculateTciScore = computed(() => {
@@ -130,7 +135,6 @@ async function saveTci() {
     data.scores = values.expertScores
     data.coordinates = values.coordinates
   }
-  console.log(data)
 }
 </script>
 
@@ -193,7 +197,7 @@ async function saveTci() {
 
       <div class="flex flex-col gap-2">
         <span class="text-black-11 font-semibold text-sm leading-normal">{{ $t('tciDetail.digitalTci') }}</span>
-        <TextField v-model="values.comment" :is-text-area="true" :placeholder="$t('tciDetail.digitalTciPlaceholder')" label-styles="text-xs" input-styles="bg-black-02 h-full text-xs" :rows="6" />
+        <TextField v-model="values.comment" :disabled="true" :is-text-area="true" :placeholder="$t('tciDetail.digitalTciPlaceholder')" label-styles="text-xs" input-styles="bg-black-02 h-full text-xs" :rows="6" />
       </div>
     </div>
   </MobileLayout>

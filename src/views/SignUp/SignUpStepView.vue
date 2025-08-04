@@ -94,7 +94,7 @@ function snsLogin(type) {
             class="flex items-center gap-2 px-4 py-2 border border-[#ddd] rounded-lg transition text-sm w-full justify-center bg-main text-white"
             :to="`${ROUTERS.SIGNUP_FORM}?redirect=${getReturnUrl()}`"
           >
-            <span>ID로 시작하기</span>
+            <span>ID로 가입하기</span>
           </router-link>
 
           <!-- 구글 로그인 버튼 -->
@@ -103,7 +103,7 @@ function snsLogin(type) {
             @click="snsLogin('google')"
           >
             <img src="/images/signin/google.svg" alt="Google" class="w-5 h-5" />
-            <span>Google로 시작하기</span>
+            <span>Google로 가입하기</span>
           </button>
 
           <!-- 카카오 로그인 버튼 -->
@@ -112,7 +112,7 @@ function snsLogin(type) {
             @click="snsLogin('kakao')"
           >
             <img src="/images/signin/kakao.svg" alt="Kakao" class="w-5 h-5" />
-            <span class="text-[#3C1E1E]">카카오로 시작하기</span>
+            <span class="text-[#3C1E1E]">카카오로 가입하기</span>
           </button>
         </div>
       </div>
