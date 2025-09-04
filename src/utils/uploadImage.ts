@@ -5,14 +5,6 @@ import { uploadBlobToS3 } from '@/utils/uploadToS3'
 
 const env = process.env.NODE_ENV || 'development'
 
-const s3 = new S3Client({
-  region: 'ap-northeast-2', // S3 버킷의 리전
-  credentials: {
-    accessKeyId: 'AKIASU566NTH32RPOG4W',
-    secretAccessKey: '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',
-  },
-});
-
 async function getOrientation(file: File): Promise<number> {
   const buffer = await file.arrayBuffer()
   const tags = ExifReader.load(buffer)

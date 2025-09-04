@@ -1,17 +1,6 @@
 <template>
-  <div class="bg-black-04 rounded size-[200px] mx-auto overflow-hidden relative">
-<!--    <my-show-photo2-->
-<!--      v-if="tciPicture && isAi"-->
-<!--      :url="getAiPictureUrl"-->
-<!--    />-->
-<!--    <my-show-photo-advanced-->
-<!--      v-else-if="tciPicture"-->
-<!--      :url="getPictureUrl"-->
-<!--      :initial-coordinates="tciPicture.coordinates"-->
-<!--      :hasCrop="true"-->
-<!--      @update:coordinates="coordinates=$event"-->
-<!--    />-->
-
+  <!-- after (3:4 비율) -->
+  <div class="bg-black-04 rounded w-[240px] aspect-[4/5] mx-auto overflow-hidden relative">
     <AiPhoto :url="getPictureUrl" :segmentation="tciPicture?.aiResult?.segmentation || []" />
     <div
       class="w-full h-full absolute top-[-2px] left-[-1px] grid grid-cols-3 divide-x-2 divide-y-2 divide-white"

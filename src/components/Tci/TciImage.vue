@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-black-04 rounded size-[200px] mx-auto overflow-hidden relative">
+  <div class="bg-black-04 rounded w-[240px] aspect-[4/5] mx-auto overflow-hidden relative">
     <my-show-photo-advanced
       v-if="tciPicture"
       :url="getPictureUrl"
@@ -8,11 +8,11 @@
     />
 
     <div
-      class="w-full h-full absolute top-[-2px] left-[-1px] grid grid-cols-3 divide-x-2 divide-y-2 divide-white"
+      class="absolute inset-0 grid grid-cols-3 grid-rows-3 divide-x-2 divide-y-2 divide-white"
     >
       <div
         v-for="idx in 9"
-        class="text-white font-bold text-lg flex items-center justify-center"
+        class="text-white font-bold text-lg flex items-center justify-center text-center leading-none"
         :key="idx"
       >
         {{ getPoint(idx) }}

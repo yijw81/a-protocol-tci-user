@@ -1,8 +1,5 @@
 <template>
-  <!-- 썸네일 (자르기 전 or 잘린 이미지) -->
-  <div
-    class="relative w-full aspect-square overflow-hidden flex items-center justify-center bg-gray-200 rounded-lg"
-  >
+  <div class="relative w-full aspect-[4/5] overflow-hidden flex items-center justify-center bg-gray-200 rounded-lg">
     <img
       :src="croppedUrl || url"
       alt="Image"
