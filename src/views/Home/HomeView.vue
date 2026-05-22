@@ -108,7 +108,7 @@
         </div>
       </div>
 
-      <div class="pr-6 mt-2.5">
+      <div class="pr-6 mt-4">
         <div
           class="bg-[#FFFFFF] rounded-2xl px-4 pt-4 cursor-pointer"
           @click="moveTo(ROUTERS.SELF_CHECK)"
